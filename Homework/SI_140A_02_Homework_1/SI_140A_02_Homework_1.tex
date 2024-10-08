@@ -14,6 +14,7 @@
 \usepackage[plain]{algorithm}
 \usepackage{algpseudocode}
 \usepackage{enumerate}
+\usepackage{graphicx}
 \usepackage{tikz}
 
 \usetikzlibrary{automata,positioning}
@@ -186,6 +187,39 @@ k
 \end{array}\right\} .
 $$
 Hint: I'm either in a group by myself or I'm not.\\
+
+\vspace{\baselineskip}
+\textbf{Proof:}
+There are two possible cases when partitioning $\{1,2, \ldots, n+1\}$ into $k$ non-empty subsets.
+\begin{enumerate}
+    \item Element $n+1$ is in a subset by itself, which is independent of other $k - 1$ sets.
+    Then, in this case, we have $\left\{\begin{array}{c}
+    n \\
+    k-1
+    \end{array}\right\}$ ways to partition, since the $n + 1$ item is in one subset.
+    \item Element $n+1$ is in a subset with other elements.
+    In this case, fist we have $k$ ways to choose the subset that contains the $n + 1$ element, and then we have $\left\{\begin{array}{l}
+    n \\
+    k
+    \end{array}\right\}$ ways to partition the remaining $n$ elements into $k$ subsets.
+    So we have $k\left\{\begin{array}{l}
+    n \\
+    k
+    \end{array}\right\}$ ways to partition in this case.
+\end{enumerate}
+
+Therefore, we have proven that $\left\{\begin{array}{c}
+n+1 \\
+k
+\end{array}\right\}=\left\{\begin{array}{c}
+n \\
+k-1
+\end{array}\right\}+k\left\{\begin{array}{l}
+n \\
+k
+\end{array}\right\}$.
+
+\newpage
 (b)
 $$
 \sum_{j=k}^n\left(\begin{array}{l}
@@ -202,26 +236,184 @@ $$
 Hint: First decide how many people are not going to be in my group.
 \end{homeworkProblem}
 
+\vspace{\baselineskip}
+\textbf{Proof:} Consider the set $\{1, 2, \ldots, n+1\}$. We need to partition this set into $k+1$ non-empty subsets.
+Use the identity in part (a), we have
+$$
+\left\{\begin{array}{c}
+n+1 \\
+k+1
+\end{array}\right\}=\left\{\begin{array}{c}
+n \\
+k
+\end{array}\right\}+(k+1)\left\{\begin{array}{c}
+n \\
+k+1
+\end{array}\right\} .
+$$
+Then we have
+$$
+\sum_{j=k}^{n - 1}\left(\begin{array}{l}
+n \\
+j
+\end{array}\right)\left\{\begin{array}{l}
+j \\
+k
+\end{array}\right\} = (k+1)\left\{\begin{array}{c}
+n \\
+k+1
+\end{array}\right\}
+$$
+which is equal to the equation we need to prove.
+
+\vspace{\baselineskip}
+The right hand side of the equation is the number of ways to partition $\{1, 2, \ldots, n\}$ into $k+1$ non-empty subsets, and then pick one subset to put another special one into.
+It should be noticed that the special one must be in a subset including at least 2 objects.
+
+\vspace{\baselineskip}
+Then we consider this process in another way.
+We first choose $j$ elements from $\{1, 2, \ldots, n\}$, which are not in the same subset as the special one in, to fulfill the other $k$ subsets.
+So there are $\left(\begin{array}{l}
+n \\
+j
+\end{array}\right)\left\{\begin{array}{l}
+j \\
+k
+\end{array}\right\}$ ways to do this.
+
+Then we have $n-j$ elements and the special one left. We put them in the same subset.
+Since these subsets are not empty, $j$ must at least be $k$.
+And because the right hand side of the equation shows that the special one must be in a subset including at least 2 objects.
+So $j$ must be less than $n$.
+
+\vspace{\baselineskip}
+Therefore, we prove that
+$$
+\sum_{j=k}^{n - 1}\left(\begin{array}{l}
+n \\
+j
+\end{array}\right)\left\{\begin{array}{l}
+j \\
+k
+\end{array}\right\} = (k+1)\left\{\begin{array}{c}
+n \\
+k+1
+\end{array}\right\}
+$$
+which is equal to the original equation in the problem.
+
+
+
 \newpage
 \begin{homeworkProblem}[2]
 A \textit{norepeatword} is a sequence of at least one (and possibly all) of the usual 26 letters a, b, c, .., z, with repetitions not allowed. For example, "course" is a norepeatword, but "statistics" is not. Order matters, e.g., "course" is not the same as "source". A norepeatword is chosen randomly, with all norepeatwords equally likely. Show that the probability that it uses all 26 letters is very close to $1 / e$.
 \end{homeworkProblem}
 
-
+\vspace{\baselineskip}
+\textbf{Proof:} Let $A$ be the event that the norepeatword uses all 26 letters.
+Let $B_j$ be the event that the norepeatword uses $j$ letters.
+Then we have
+$$
+P(A) = \frac{|A|}{\sum_{j=1}^{26}|B_j|}
+$$
+Since $|A|$ is the number of ways to permutate 26 letters, we have
+$$
+|A|=26!
+$$
+And $|B_j|$ is the number of ways to choose $j$ letters from 26, and then permutate them.
+So we have
+$$
+|B_j|=\left(\begin{array}{c}
+26 \\
+j
+\end{array}\right) j!
+= \frac{26!}{j!(j-26)!}j!
+= \frac{26!}{(26-j)!}
+$$
+So,
+$$
+P(A) = \frac{26!}{\sum_{j=1}^{26}\frac{26!}{(26-j)!}}
+= \frac{1}{\sum_{j=1}^{26}\frac{1}{(26-j)!}}
+= \frac{1}{\sum_{k=0}^{25}\frac{1}{k!}}
+$$
+Because $\sum_{k=0}^{\infty}\frac{x^k}{k!}$ is the Taylor series of $e^x$, let $x = 1$, we have 
+$$
+\sum_{k=0}^{\infty}\frac{1}{k!}
+= \frac{1}{e}
+$$
+And because $\frac{1}{k!}$ for $k < 25$ is very small, we have
+$$
+P(A) = \frac{1}{\sum_{k=0}^{25}\frac{1}{k!}}
+\approx \frac{1}{\sum_{k=0}^{\infty}\frac{1}{k!}}
+= \frac{1}{e}
+$$
+Therefore, we have proven that the probability that the norepeatword uses all 26 letters is very close to $1 / e$.
 
 \newpage
 \begin{homeworkProblem}[3]
 Given $n \geq 2$ numbers $\left(a_1, a_2, \ldots, a_n\right)$ with no repetitions, a bootstrap sample is a sequence $\left(x_1, x_2, \ldots, x_n\right)$ formed from the $a_j$ 's by sampling with replacement with equal probabilities. Bootstrap samples arise in a widely used statistical method known as the bootstrap. For example, if $n=2$ and $\left(a_1, a_2\right)=(3,1)$, then the possible bootstrap samples are $(3,3),(3,1),(1,3)$, and $(1,1)$.\\
 (a) How many possible bootstrap samples are there for $\left(a_1, \ldots, a_n\right)$ ?\\
+\end{homeworkProblem}
+
+\vspace{\baselineskip}
+There're $n$ times, every time there're $n$ choices, so there are $n^n$ possible bootstrap samples.\\
+\vspace{\baselineskip}
+
 (b) How many possible bootstrap samples are there for $\left(a_1, \ldots, a_n\right)$, if order does not matter (in the sense that it only matters how many times each $a_j$ was chosen, not the order in which they were chosen)?\\
+
+\vspace{\baselineskip}
+There are $\left(\begin{array}{c}
+n+n-1 \\
+n
+\end{array}\right)
+=
+\left(\begin{array}{c}
+2n-1 \\
+n
+\end{array}\right)$ possible bootstrap samples.\\
+\vspace{\baselineskip}
+
 (c) One random bootstrap sample is chosen (by sampling from $a_1, \ldots, a_n$ with replacement, as described above). Show that not all unordered bootstrap samples (in the sense of (b)) are equally likely. Find an unordered bootstrap sample $\mathbf{b}_1$ that is as likely as possible, and an unordered bootstrap sample $\mathbf{b}_2$ that is as unlikely as possible. Let $p_1$ be the probability of getting $\mathbf{b}_1$ and $p_2$ be the probability of getting $\mathbf{b}_2$ (so $p_i$ is the probability of getting the specific unordered bootstrap sample $\mathbf{b}_i$ ). What is $p_1 / p_2$ ? What is the ratio of the probability of getting an unordered bootstrap sample whose probability is $p_1$ to the probability of getting an unordered sample whose probability is $p_2$ ?
 
-\end{homeworkProblem}
+\vspace{\baselineskip}
+A bootstrap with all elements different is the most likely, and a bootstrap with all the same elements is the least likely. So not all unordered bootstrap samples are equally likely.\\
+\textbf{$b_1$} is the unordered bootstrap sample that all of its elements are \textbf{different}.
+Then we have $p_1 = \frac{n!}{n^n}$.
+
+\textbf{$b_2$} is the unordered bootstrap sample that all of its elements are the \textbf{same}, and $p_2 = \frac{1}{n^n}$.
+
+So we have $\frac{p_1}{p_2} = n!$.
+
+Since there're $n$ different elements, there are $n$ unordered bootstrap samples whose probability is $p_2$, and only 1 unordered bootstrap sample whose probability is $p_1$.
+So the ratio of the probability of getting an unordered bootstrap sample whose probability is $p_1$ to the probability
+of getting an unordered sample whose probability is $p_2$ is $\frac{n!}{n} = (n-1)!$.
 
 \newpage
 \begin{homeworkProblem}[4]
 \textbf{(Geometric Probability)} You get a stick and break it randomly into three pieces. What is the probability that you can make a triangle using such three pieces?
 \end{homeworkProblem}
+
+\vspace{\baselineskip}
+Denote the length of the stick as $1$, and the three pieces as $x, y, 1-x-y$.
+Then we have $0 < x, y < 1$ and $x+y < 1 $.
+To make a triangle, we need to satisfy the triangle inequality, which is
+$$
+\left\{\begin{array}{l}
+x+y>1-x-y \\
+x+1-x-y>y \\
+y+1-x-y>x
+\end{array}\right.
+$$
+Simplify the inequalities, we have
+$$
+\left\{\begin{array}{l}
+x+y>\frac{1}{2} \\
+x>\frac{1}{2} \\
+y>\frac{1}{2}
+\end{array}\right.
+$$
+So the probability that you can make a triangle using such three pieces is the area of the region that satisfies the inequalities, which is $\frac{1}{4}$.
+
 
 \newpage
 \begin{homeworkProblem}[5]
@@ -231,7 +423,47 @@ e_k\left(x_1, \ldots, x_n\right)=\sum_{1 \leq j_1<j_2<\cdots<j_k \leq n} x_{j_1}
 $$
 This just says to add up all of the $\left(\begin{array}{l}n \\ k\end{array}\right)$ terms we can get by choosing and multiplying $k$ of the variables. For example, $e_1\left(x_1, x_2, x_3\right)=x_1+x_2+x_3, e_2\left(x_1, x_2, x_3\right)=x_1 x_2+$ $x_1 x_3+x_2 x_3$, and $e_3\left(x_1, x_2, x_3\right)=x_1 x_2 x_3$ Now let $k \geq 2$ be the number of people.\\
 (a) Find a simple expression for the probability that there is at least one birthday match, in terms of $\mathbf{p}$ and an elementary symmetric polynomial.\\
+
+\vspace{\baselineskip}
+\textbf{(a)} \underline{Denote A as the event that there is at least one birthday match.}
+
+So $P(A) = 1 - P(A^c)$ where $A^c$ is the event that there is no birthday match.
+
+Then we have
+$$P(A^c) = k! e_k(\mathbf{p})$$ 
+Because the probability that there is no birthday match is selecting $k$ different days from 365 days, then multiply the probabilities of these days and add the sums, which is $e_k(\mathbf{p})$.
+
+Since there are $k$ people, so we need permutate $k$ days for them, which is $k!$.
+
+Therefore, we have $P(A) = 1 - k! e_k(\mathbf{p})$.
+
+\vspace{\baselineskip}
+
 (b) Explain intuitively why it makes sense that $P$ (at least one birthday match) is minimized when $p_j=\frac{1}{365}$ for all $j$, by considering simple and extreme cases.\\
+
+\vspace{\baselineskip}
+\textbf{(b)} Consider the case when $k = 2$.
+\begin{equation*}
+    \begin{aligned}
+    P(A) &= 1 - 2 e_2(\mathbf{p}) \\
+    &= 1 - 2 \sum_{1 \leq j_1 < j_2 \leq 365} p_{j_1} p_{j_2} \\
+    &= \left(\sum_{j=1}^{365} p_j\right)^2 - 2 \sum_{1 \leq j_1 < j_2 \leq 365} p_{j_1} p_{j_2} \\
+    &= \sum_{j=1}^{365} p_j^2
+    \end{aligned}
+\end{equation*}
+
+Using the Cauchy-Schwarz inequality, we have
+$$
+\left(\sum_{j=1}^{365} p_j^2\right) \left(\sum_{j=1}^{365} 1\right) \geq \left(\sum_{j=1}^{365} p_j\right)^2
+$$
+So we have
+$$
+P(A)=\sum_{j=1}^{365} p_j^2 \geq \frac{1}{365}
+$$
+Therefore, it makes sense that $P(A)$ is minimized when $p_j=\frac{1}{365}$ for all $j$.
+
+\vspace{\baselineskip}
+
 (c) The famous arithmetic mean-geometric mean inequality says that for $x, y \geq 0$
 $$
 \frac{x+y}{2} \geq \sqrt{x y} .
@@ -249,11 +481,105 @@ show that
 % \vspace{8pt}
 with strict inequality if $\mathbf{p} \neq \mathbf{r}$, where the given $\mathbf{r}$ notation means that the birthday probabilities are given by $\mathbf{r}$. Using this, show that the value of $\mathbf{p}$ that minimizes the probability of at least one birthday match is given by $p_j=\frac{1}{365}$ for all $j$.
 
+\vspace{\baselineskip}
+\textbf{(c)} 
+In the expansion of $e_k(x_1, \dots, x_n)$, there are some terms that contains either $x_1$ or $x_2$ or both, or neither of them.
+
+For those terms that contains both $x_1$ and $x_2$, we have
+$$
+x_1 x_2 e_{k-2}(x_3, \dots, x_n)
+$$
+because we have $x_3, x_4, \dots, x_n$ left to choose $k-2$ variables from.
+
+\vspace{\baselineskip}
+
+Similarly, for those terms that contains either $x_1$ or $x_2$, we have
+$$
+(x_1 + x_2) e_{k-1}(x_3, \dots, x_n)
+$$
+For those terms that contains neither $x_1$ nor $x_2$, we have
+$$
+e_k(x_3, \dots, x_n)
+$$
+Therefore, we have
+$$
+e_k(x_1, \dots, x_n) = x_1 x_2 e_{k-2}(x_3, \dots, x_n) + (x_1 + x_2) e_{k-1}(x_3, \dots, x_n) + e_k(x_3, \dots, x_n)
+$$
+
+\begin{equation*}
+    \begin{aligned}
+        P(\text{at least one birthday match} | \mathbf{p}) &= 1 - k! e_k(\mathbf{p}) \\
+        &= 1 - k! (p_1p_2e_{k-2}(p_3, \dots, p_n)+(p_1+p_2)e_{k-1}(p_3, \dots, p_n)+e_k(p_3, \dots, p_n)) \\
+        &\geq 1 - k! (\frac{(p_1+p_2)^2}{4}e_{k-2}(p_3, \dots, p_n)+(p_1+p_2)e_{k-1}(p_3, \dots, p_n)+e_k(p_3, \dots, p_n)) \\
+        &= 1 - k! (r_1r_2e_{k-2}(r_3, \dots, r_n)+(r_1+r_2)e_{k-1}(r_3, \dots, r_n)+e_k(r_3, \dots, r_n)) \\
+        &= 1 - k! e_k(\mathbf{r}) \\
+        &= P(\text{at least one birthday match} | \mathbf{r})
+    \end{aligned}
+\end{equation*}
+
+Therefore, we have shown that $P(\text{at least one birthday match} | \mathbf{p}) \geq P(\text{at least one birthday match} | \mathbf{r})$ with strict inequality if $\mathbf{p} \neq \mathbf{r}$.
+
+\newpage
+
+Assume that the value of $\mathbf{p}$, where $p_j \neq \frac{1}{365}$ for all $j$, minimizes the probability of at least one birthday match. 
+
+Define $\mathbf{r}=\left(r_1, \ldots, r_{365}\right)$ by $r_1=r_2=\left(p_1+p_2\right) / 2, r_j=p_j$ for $3 \leq j \leq 365$.
+
+Then we have
+$$
+P(\text{at least one birthday match} | \mathbf{p}) \geq P(\text{at least one birthday match} | \mathbf{r})
+$$
+which contradicts the assumption that the value of $\mathbf{p}$ minimizes the probability of at least one birthday match.
+
+Therefore, the value of $\mathbf{p}$ that minimizes the probability of at least one birthday match is given by $p_j=\frac{1}{365}$ for all $j$.
+
+
+
+
+
+
+
 \end{homeworkProblem}
+
+
 
 \newpage
 \begin{homeworkProblem}[6]
 \textbf{(Coupon Collection)} If each box of a brand of crispy instant noodle contains a coupon, and there are 108 different types of coupons. Given $n \geq 200$, what is the probability that buying $n$ boxes can collect all 108 types of coupons? You also need to plot a figure to show how such probability changes with the increasing value of $n$. When such probability is no less than $95 \%$, what is the minimum number of $n$ ?
+
+\vspace{\baselineskip}
+Denote the event that buying $n$ boxes can collect all 108 types of coupons as $A$.
+We have $108^n$ possible ways to collect coupons.
+
+And there are $108! S_2(n, 108)$ ways to collect all 108 types of coupons. Where $S_2(n, 108)$ means distributing
+$n$ labeled objects into $j$ unlabeled boxes so that no box is empty, which is the Stirling number of the second
+kind.
+
+According to the equation of Stirling number of the second kind, we have
+$$
+S_2(n, 108) = \frac{1}{108!} \sum_{j=0}^{108} (-1)^{j} \left(\begin{array}{c}
+108 \\
+j
+\end{array}\right) (108-j)^n
+$$
+Hence, we have
+$$
+P(A) = \frac{108! S_2(n, 108)}{108^n}
+= \sum_{j=0}^{108} (-1)^{j} 
+\frac{108!}{j!(108-j)!}
+(\frac{108-j}{108})^n
+$$
+
+Then we plot the figure of the probability that buying $n$ boxes can collect all 108 types of coupons with the increasing value of $n$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{probability_plot.png}
+    \caption{Probability of collecting all 108 types of coupons as a function of the number of boxes $n$.}
+    \label{fig:probability_plot}
+\end{figure}
+
+According to the result of the \texttt{Prob6.py} file, the minimum number of $n$ is: $823$
 
 \end{homeworkProblem}
 
