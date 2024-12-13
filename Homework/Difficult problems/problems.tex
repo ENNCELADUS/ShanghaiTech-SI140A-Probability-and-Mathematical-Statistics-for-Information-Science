@@ -1,0 +1,142 @@
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+Consider a family that has $n$ children, and $n \geq 2$. We are interested in the children’s
+genders, where each child can be a Boy or a girl with equal probability.
+\begin{enumerate}[(a)]
+    \item What is the probability that all children are girls given that the first (elder) child is a girl?
+    \item We ask the father: "Do you have at least one daughter?" He responds "Yes!" Given this extra information, what is the probability that all children are girls? In other words, what is the probability that all children are girls given that we know at least one of them is a girl?
+    \item If we randomly ran into one child in the shopping mall, and see that she is a girl. Given this extra information, what is the probability that all children are girls?
+    \item We ask the father, ”Do you have at least one daughter named Catherine?” He replies, ”Yes!” What is the probability that all children are girls? In other words, we want to find the probability that all children are girls, given that the family has at least one daughter named Catherine. Here we assume that if a child is a girl, her name will be Catherine with probability $\alpha$ independently from other children’s names. If the child is a boy, his name will not be Catherine.
+\end{enumerate}
+
+\newpage
+A message is sent over a noisy channel. The message is a sequence $x_{1}, x_{2}, \ldots, x_{n}$ of $n$ bits $\left(x_{i} \in\{0,1\}\right)$. Since the channel is noisy, there is a chance that any bit might be corrupted, resulting in an error (a 0 becomes a 1 or vice versa). Assume that the error events are independent. Let $p$ be the probability that an individual bit has an error $(0<p<1 / 2)$. Let $y_{1}, y_{2}, \ldots, y_{n}$ be the received message (so $y_{i}=x_{i}$ if there is no error in that bit, but $y_{i}=1-x_{i}$ if there is an error there).\\
+To help detect errors, the $n$th bit is reserved for a parity check: $x_{n}$ is defined to be 0 if $x_{1}+x_{2}+\cdots+x_{n-1}$ is even, and 1 if $x_{1}+x_{2}+\cdots+x_{n-1}$ is odd. When the message is received, the recipient checks whether $y_{n}$ has the same parity as $y_{1}+y_{2}+\cdots+y_{n-1}$. If the parity is wrong, the recipient knows that at least one error occurred; otherwise, the recipient assumes that there were no errors.
+\begin{enumerate}[(a)]
+    \item For $n=5, p=0.1$, what is the probability that the received message has errors which go undetected?
+    \item For general $n$ and $p$, write down an expression (as a sum) for the probability that the received message has errors which go undetected.
+    \item Give a simplified expression, not involving a sum of a large number of terms, for the probability that the received message has errors which go undetected.
+\end{enumerate}
+
+\newpage
+Let X have PMF $$P(X=k)=cp^k/k \ for \ k=1,2,\dots,$$
+where $p$ is a parameter with $0<p<1$ and $c$ is a normalizing constant. We have $c=-1/log(1-p)$, as seen from the Taylor series $$-log(1-p)=p+\frac{p^2}{2}+\frac{p^3}{3}+\dots $$
+This distribution is called the Logarithmic distribution (because of the log in the above Taylor series), and has often been used in ecology. Find the mean and variance of X.
+
+\newpage
+Let $X$ be a discrete R.V. whose distinct possible values are $a_1, a_2,...,a_n,$ with probabilities $p_1, p_2 ...,p_n,$ respectively (so $p_1 + p_2 + \cdots + p_n = 1$). The entropy of $X$ is defined to be the average surprise of learning the value of $X$:
+\begin{equation*}
+    H(X)=\sum_{j=1}^np_j\log_2(1/p_j).
+\end{equation*}
+Show that the maximum entropy for $X$ is when
+its distribution is uniform over $a_1, a_2,...,a_n,$ i.e., $p_j = 1/n, \forall j$.
+
+\end{document}

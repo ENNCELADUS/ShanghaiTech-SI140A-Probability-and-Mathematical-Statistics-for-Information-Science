@@ -1,0 +1,392 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#04}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-10-22}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Oct. 29, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 4}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+Nick and Penny are independently performing independent Bernoulli trials. For concreteness, assume that Nick is flipping a nickel with probability $p_1$ of Heads and Penny is flipping a penny with probability $p_2$ of Heads. Let $X_1,X_2,\dots$ be Nick's results and $Y_1,Y_2,\dots$ be Penny's results, with $X_i\sim Bern(p_1)$ and $Y_j\sim Bern(p_2)$.\\
+(a) Find the distribution and expected value of the first time at which they are simultaneously successful, i.e., the smallest $n$ such that $X_n=Y_n=1$. \\
+Hint: Define a new sequence of Bernoulli trials and use the story of the Geometric.\\
+(b) Find the expected time until at least one has a success (including the success). \\
+Hint: Define a new sequence of Bernoulli trials and use the story of the Geometric.\\
+(c) For $p_1=p_2$, find the probability that their first successes are simultaneous, and use this to find the probability that Nick's first success precedes Penny's.\\
+
+\begin{enumerate}[(a)]
+    \item Denote $$Z_i = \begin{cases}
+    1, & \text{if } X_i=Y_i=1,\\
+    0, & \text{otherwise}.
+    \end{cases}$$So
+    $$P(Z_i=1)=P(X_i=1)P(Y_i=1)=p_1p_2$$
+    Let $N$ be the first time at which they are simultaneously successful. 
+    $$P(N=n)=(1-p_1p_2)^{n-1}p_1p_2$$
+    Thus $N\sim Geo(p_1p_2)$
+    $$E[N]=\frac{1}{p_1p_2}$$
+
+    \item Denote $$W_i = \begin{cases}
+    1, & \text{if } X_i=1 \text{ or } Y_i=1,\\
+    0, & \text{otherwise}.
+    \end{cases}$$So
+    $$P(W_i=1)=1-P(X_i=0)P(Y_i=0)=1-(1-p_1)(1-p_2)=p_1+p_2-p_1p_2$$
+    Let $M$ be the first time until at least one has a success (including the success).
+    $$P(M=m)=(1-(p_1+p_2-p_1p_2))^{m-1}(p_1+p_2-p_1p_2)$$
+    Thus $M\sim Geo(p_1+p_2-p_1p_2)$
+    $$E[M]=\frac{1}{p_1+p_2-p_1p_2}$$
+
+    \item Let $X$ be Nick's first success and $Y$ be Penny's first success. Let $p_1 = p_2 = p$.
+    \begin{align}
+        P(X=Y)&=\sum_{n=1}^{\infty}p^2((1-p)^2)^{n-1}\\
+        &= p^2\sum_{k=0}^{\infty}(1-p)^{2k}\\
+        &= p^2\frac{1}{1-(1-p)^2}\\
+        &= \frac{p}{2-p}
+    \end{align}
+    
+
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[2]
+For $X$ and $Y$ binary digits (0 or 1), let $X \oplus Y$ be 0 if $X=Y$ and 1 if $X\neq Y$ (this operation is called exclusive or (often abbreviated to XOR), or addition mod 2).
+\begin{enumerate}[(a)]
+    \item  Let $X \sim {\rm Bern}(p)$ and $Y \sim {\rm Bern}(1/2)$, independently. What is the distribution of $X \oplus Y$?
+    \item With notation as in sub-problem (a), is $X \oplus Y$ independent of $X$?  Is $X \oplus Y$ independent of $Y$?  Be sure to consider both the case $p= 1/2$ and the case $p\neq 1/2$.
+    \item Let $X_1, ... ,X_n$ be i.i.d. (i.e., independent and identically distributed) Bern(1/2) R.V.s. For each nonempty subset $J$ of $\{1,2,...,n\}$, let
+    \begin{equation*}
+        Y_J=\oplus_{j \in J}X_j.
+    \end{equation*}
+    
+    Show that $Y_J \sim {\rm Bern}(1/2)$ and that these $2^n-1$ R.V.s are pairwise independent, but not independent.
+\end{enumerate}
+\vspace{4pt}
+\begin{enumerate}[(a)]
+    \item Let $Z=X\oplus Y$. Then $$Z = \begin{cases}
+    0, & \text{if } X=Y,\\
+    1, & \text{otherwise}.
+    \end{cases}$$
+    $$P(Z=0) = P(X=Y) = P(X=0)P(Y=0)+P(X=1)P(Y=1) = \frac{1-p}{2} + \frac{p}{2} = \frac{1}{2}$$
+    $$P(Z=1) = P(X=0)P(Y=1)+P(X=1)P(y=0) = \frac{1-p}{2} + \frac{p}{2} = \frac{1}{2}$$
+    Thus $X\oplus Y\sim Bern(\frac{1}{2})$.
+
+    \item Verify whether $P(Z = z, X = x) = P(Z=z)P(X=x)$ for $Z=0,1$ and $X=0,1$.
+    $$P(Z = 0, X = 0) = \frac{1-p}{2} = P(Z=0)P(X=0)$$
+    $$P(Z = 0, X = 1) = \frac{p}{2} = P(Z=0)P(X=1)$$
+    $$P(Z = 1, X = 0) = \frac{1-p}{2} = P(Z=1)P(X=0)$$
+    $$P(Z = 1, X = 1) = \frac{p}{2} = P(Z=1)P(X=1)$$
+    So $X\oplus Y$ is independent of $X$.
+    Similarly, 
+    $$P(Z = 0, Y = 0) = \frac{1-p}{2} \neq P(Z=0)P(Y=0) = \frac{1}{4}$$ So $X\oplus Y$ is not independent of $Y$ if $p \neq \frac{1}{2}$.\\
+    When $p = \frac{1}{2}$, $$P(Z = 0, Y = 0) = P(Z=0)P(Y=0) = \frac{1}{4}$$
+    $$P(Z = 0, Y = 1) = P(Z=0)P(Y=1) = \frac{1}{4}$$
+    $$P(Z = 1, Y = 0) = P(Z=1)P(Y=0) = \frac{1}{4}$$
+    $$P(Z = 1, Y = 1) = P(Z=1)P(Y=1) = \frac{1}{4}$$
+    So $X\oplus Y$ is independent of $Y$ if $p = \frac{1}{2}$.
+
+    \newpage
+    \item By mathematical induction, when $|J|=1$, $Y_J = X_J \sim Bern(\frac{1}{2})$. \\
+    Assume that for $|J|=k$, $Y_J \sim Bern(\frac{1}{2})$. \\
+    When $|J|=k+1$, $Y_J' = Y_J \cup \{j_{k+1}\}$. 
+    Since $Y_J$ is independent of $X_{j_{k+1}}$,
+    $$P(Y_J'=1) = P(Y_J=0)P(X_{j_{k+1}}=1)+P(Y_J=1)P(X_{j_{k+1}}=0) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$$
+    Thus $Y_J \sim Bern(\frac{1}{2})$.\\
+    \vspace{2pt}
+    To show that these $2^n-1$ R.V.s are pairwise independent, but not independent, we need to prove that:
+    $$P(Y_i, Y_j) = P(Y_i)P(y_j),\forall i,j$$
+    $$P(Y_1, Y_2, \dots, Y_{2^n-1}) \neq P(Y_1)P(Y_2)\dots P(Y_{2^n-1})$$
+    If $Y_i \cap Y_j = \emptyset$, $P(Y_i, Y_j) = P(Y_i)P(Y_j), \forall i,j$ since $Y_i$ and $Y_j$ are independent.\\
+    If $Y_i \cap Y_j \neq \emptyset$,Let $m = Y_i \cap Y_j, n = Y_i - Y_i \cap Y_j, q = Y_j  - Y_i \cap Y_j$  $$P(Y_i = 2, Y_j = 1) = P(m = 1) P(n = 0) P(q = 0) + P(m = 0)P(n=1)P(q=1)$$ $$= \frac{1}{2}\frac{1}{2}\frac{1}{2} + \frac{1}{2}\frac{1}{2}\frac{1}{2} = \frac{1}{4} = P(Y_m = 1)P(Y_n = 1)$$
+    So pairwise independent.\\
+    $$P(Y_1 = 1)P(Y_2 = 1)P(Y_3 = 1) =  \frac{1}{2}\frac{1}{2}\frac{1}{2} = \frac{1}{8} \neq P(Y_1 = 1, Y_2 = 1, Y_3 = 1) = \frac{1}{4}$$ for $Y_1 = x_1 \oplus x_2, Y_2 = x_2 \oplus x_3, Y_3 = x_3 \oplus x_1$.
+    So not independent.
+
+\end{enumerate}
+\end{homeworkProblem}
+
+
+
+\newpage
+\begin{homeworkProblem}[3]
+Let a random variable $X$ satisfies Hypergeometric distribution with parameters $w, b, n$.
+\begin{enumerate}[(a)]
+    \item Find $E\left[ \left(\begin{array}{l}
+X \\
+2
+\end{array}\right) \right]$
+
+    \item Use the result of (a) to find the variance of $X$.
+\end{enumerate}
+
+\vspace{5pt}
+\begin{enumerate}[(a)]
+    \item Consider the story of drawing $n$ balls without replacement from an urn containing $w$ white balls and $b$ black balls.
+    Let $A_i$ be the event that the $i$-th ball chosen is white. And $I_i$ be the indicator of $A_i$. And $X$ be the number of white balls in sample. Then
+    $$E\left[\binom{X}{2}\right] = \sum_{i<j}^{}P(A_i \cap A_j)$$ 
+    There are 
+    \(
+    \frac{(w+b)!}{(w+b-n)!}
+    \)
+    ways to choose \(n\) balls from \(w+b\) balls, 
+    \(
+    \frac{w!}{(w-2)!}
+    \)
+    ways to choose 2 from the \(w\) white balls, and 
+    \(
+    \frac{(w+b-2)!}{(w+b-n-2)!}
+    \)
+    ways to choose \(n-2\) balls from the rest \(w+b-2\) balls. 
+    Thus we have
+    \[
+    P(A_i \cap A_j) = \frac{\frac{w!}{(w-2)!} \cdot \frac{(w+b-2)!}{(n-2)! \cdot (w+b-n)!}}{\frac{(w+b)!}{n! \cdot (w+b-n)!}} 
+    = \frac{\binom{w}{2} \cdot \binom{w+b-2}{n-2}}{\binom{w+b}{n} \cdot \binom{n}{2}}.
+    \]
+    So,
+    \[
+    E \left[ \binom{X}{2} \right] = \binom{n}{2} \cdot \frac{\binom{w}{2} \cdot \binom{w+b-2}{n-2}}{\binom{w+b}{n} \binom{n}{2}} 
+    = \frac{\binom{w}{2} \cdot \binom{w+b-2}{n-2}}{\binom{w+b}{n}}.
+    \]
+
+    \item \[
+    E \left[ \binom{X}{2} \right] = E[\frac{X(X-1)}{2}] = \frac{1}{2}(E[X^2] - E[X])
+    \]
+    $$Var(X) = E[X^2] - (E[x])^2 = 2\frac{\binom{w}{2} \cdot \binom{w+b-2}{n-2}}{\binom{w+b}{n}} + \frac{nw}{w+b} - (\frac{nw}{w+b})^2$$
+
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+Let X have PMF $$P(X=k)=cp^k/k \ for \ k=1,2,\dots,$$
+where $p$ is a parameter with $0<p<1$ and $c$ is a normalizing constant. We have $c=-1/log(1-p)$, as seen from the Taylor series $$-log(1-p)=p+\frac{p^2}{2}+\frac{p^3}{3}+\dots $$
+This distribution is called the Logarithmic distribution (because of the log in the above Taylor series), and has often been used in ecology. Find the mean and variance of X.
+
+
+\vspace{5pt}
+\begin{align*}
+E[X] &= \sum_{k=1}^\infty k \cdot p(X = k) \\
+     &= c \sum_{k=1}^\infty k \cdot \frac{p^k}{k} \\
+     &= c \sum_{k=1}^\infty p^k \\
+     &= c \frac{p}{1 - p} \\
+     &= -\frac{p}{(1 - p) \log(1 - p)}.
+\end{align*}
+
+\begin{align*}
+E[X^2] &= \sum_{k=1}^\infty k^2 \cdot c \cdot \frac{p^k}{k} \\
+       &= \sum_{k=1}^\infty kcp^k.
+\end{align*}
+Since \[\sum_{k=1}^\infty p^k = \frac{p}{1-p}\]we can know that\[\sum_{k=1}^\infty kp^{k-1} = \frac{1}{(1-p)^2}\]
+So
+\begin{align*}
+E[X^2] &= cp \sum_{k=1}^\infty k \cdot p^{k-1} \\
+       &= \frac{cp}{(1-p)^2}.
+\end{align*}
+
+\begin{align*}
+Var[X] &= E[X^2] - (E[X])^2 \\
+       &= \frac{cp(1-cp)}{(1-p)^2}.
+\end{align*}
+
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[5]
+Let $X$ be a discrete R.V. whose distinct possible values are $a_1, a_2,...,a_n,$ with probabilities $p_1, p_2 ...,p_n,$ respectively (so $p_1 + p_2 + \cdots + p_n = 1$). The entropy of $X$ is defined to be the average surprise of learning the value of $X$:
+\begin{equation*}
+    H(X)=\sum_{j=1}^np_j\log_2(1/p_j).
+\end{equation*}
+Show that the maximum entropy for $X$ is when
+its distribution is uniform over $a_1, a_2,...,a_n,$ i.e., $p_j = 1/n, \forall j$.
+
+\vspace{10pt}
+Consider a r.v. \( Y \) whose possible values are the probabilities \( p_1, \ldots, p_n \). Then 
+\[
+H(X) = E(\log_2(1/Y)) \quad \text{and} \quad E(1/Y) = \sum_{j=1}^n \frac{p_j}{p_j} = n.
+\]
+By Jensen's inequality, 
+\[
+H(X) = E(\log_2(1/Y)) \leq \log_2(E(1/Y)) = \log_2(n).
+\]
+
+Equality holds iff. \( 1/Y \) is a constant, which is the case where \( p_j = 1/n \) for all \( j \). So the maximum entropy for \(X\) is when the distribution of \( X \) is uniform.
+
+\end{homeworkProblem}
+
+
+\newpage
+\begin{homeworkProblem}[6]
+    (\textbf{Optional Challenging Problem I})
+    Show the following theorems:
+\begin{enumerate}
+    \item Given a complete graph $K_n (n \geq 3)$, if $\binom nm2^{-\binom m2+1}<1$
+, then it is possible to color the edges of $K_n$ with two colors so that it has no monochromatic $K_m$ subgraph
+$(1 < m < n)$.
+\item Let $M\in F(x_{1},x_{2},\ldots,x_{n})$ be a non-zero polynomial of total degree $d \geq 0$ over a
+field $F$. Let S be a finite subset of $F$ and let $r_{1},r_{2},\ldots,r_{n}$ be selected at random
+independently and uniformly from $S$. Then
+\begin{equation*}
+    P[M(r_1,r_2,\ldots,r_n)=0]\leq\frac{d}{|S|}.
+\end{equation*}
+\end{enumerate}
+
+\end{homeworkProblem}
+
+
+
+\end{document}

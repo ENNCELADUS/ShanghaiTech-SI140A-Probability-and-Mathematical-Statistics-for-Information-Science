@@ -1,0 +1,424 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#02}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-10-15}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Oct. 22, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 3}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+A fair die is rolled repeatedly, and a running total is kept (which is, at each time, the
+total of all the rolls up until that time). Let $p_n$ be the probability that the running
+total is ever exactly $n$ (assume the die will always be rolled enough times so that the
+running total will eventually exceed $n$, but it may or may not ever equal $n$).\\
+(a) Write down a recursive equation for $p_n$ (relating $p_n$ to earlier terms $p_k$ in a simple
+way). Your equation should be true for all positive integers $n$, so give a definition
+of $p_0$ and $p_k$ for $ k < 0 $ so that the recursive equation is true for small values of $n$.\\
+(b) Find $p_7$.\\
+(c) Give an intuitive explanation for the fact that $p_n$ → 1/3.5 = 2/7 as  $n \rightarrow \infty$.\\
+
+\begin{enumerate}[(a)]
+    \item $$p_{n}=\frac{1}{6} (p_{n-1}+p_{n-2}+p_{n-3}+p_{n-4}+p_{n-5}+p_{n-6})$$
+    Since $p_1 = \frac{1}{6}$ and $p_1 = \frac{1}{6}(p_0 + p_{-1} + p_{-2} + p_{-3} + p_{-4} + p_{-5})$, so $p_0 = 0$ and $p_k = 0$ for $k < 0$.
+    Therefore, 
+    \begin{equation*}
+        \begin{cases}
+        p_0 = 1\\
+        p_k = 0, k<0\\
+        \end{cases}
+    \end{equation*}
+    
+    \item $$p_7 = \frac{1}{6} (p_6 + p_5 + p_4 + p_3 + p_2 + p_1)$$
+    \begin{align*}
+        p_1 &= \frac{1}{6}\\
+        p_2 &= \frac{1}{6} (p_1 + p_0) = \frac{1}{6} (1 + \frac{1}{6}) = \frac{7}{36}\\
+        p_3 &= \frac{1}{6} (p_2 + p_1 + p_0) =\frac{49}{216}\\
+        p_4 &= \frac{1}{6} (p_3 + p_2 + p_1 + p_0) = \frac{343}{1296}\\
+        p_5 &= \frac{1}{6} (p_4 + p_3 + p_2 + p_1 + p_0) = \frac{2401}{7776}\\
+        p_6 &= \frac{1}{6} (p_5 + p_4 + p_3 + p_2 + p_1 + p_0) = \frac{16807}{46656}\\
+        p_7 &= \frac{1}{6} (p_6 + p_5 + p_4 + p_3 + p_2 + p_1 + p_0) = \frac{70993}{279936}\\
+    \end{align*}
+
+    \item As the running total increases when $n \rightarrow \infty$, the difference of add different numbers will be less significant. The expectation of the expected step size is $\frac{1+2+\dots+6}{6} = 3.5$. So the probability of reaching a certain number is approaching $\frac{1}{3.5} = \frac{2}{7}$ as $n \rightarrow \infty$.
+\end{enumerate}
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[2]
+A message is sent over a noisy channel. The message is a sequence $x_{1}, x_{2}, \ldots, x_{n}$ of $n$ bits $\left(x_{i} \in\{0,1\}\right)$. Since the channel is noisy, there is a chance that any bit might be corrupted, resulting in an error (a 0 becomes a 1 or vice versa). Assume that the error events are independent. Let $p$ be the probability that an individual bit has an error $(0<p<1 / 2)$. Let $y_{1}, y_{2}, \ldots, y_{n}$ be the received message (so $y_{i}=x_{i}$ if there is no error in that bit, but $y_{i}=1-x_{i}$ if there is an error there).\\
+To help detect errors, the $n$th bit is reserved for a parity check: $x_{n}$ is defined to be 0 if $x_{1}+x_{2}+\cdots+x_{n-1}$ is even, and 1 if $x_{1}+x_{2}+\cdots+x_{n-1}$ is odd. When the message is received, the recipient checks whether $y_{n}$ has the same parity as $y_{1}+y_{2}+\cdots+y_{n-1}$. If the parity is wrong, the recipient knows that at least one error occurred; otherwise, the recipient assumes that there were no errors.
+\begin{enumerate}[(a)]
+    \item For $n=5, p=0.1$, what is the probability that the received message has errors which go undetected?
+    \item For general $n$ and $p$, write down an expression (as a sum) for the probability that the received message has errors which go undetected.
+    \item Give a simplified expression, not involving a sum of a large number of terms, for the probability that the received message has errors which go undetected.
+\end{enumerate}
+\vspace{1cm}
+\begin{enumerate}[(a)]
+    \item Since the errors are undetected, so the last bit $y_n$ is right, which means the parity of $y_1 + y_2 + \dots + y_{n-1}$ is the same as $x_1 + x_2 + \dots + x_{n-1}$. So the number of errors is even.
+    \begin{align*}
+        P(\text{undetected error}) &= \binom{5}{2} p^2 (1-p)^3 + \binom{5}{4} p^4 (1-p)\\
+        &= \frac{1467}{20000}\\
+        &= 0.07335
+    \end{align*}
+
+    \item $$P(\text{undetected error}) = \sum_{k=2}^{n} \binom{n}{k} p^k (1-p)^{n-k} \text{, where $k$ is even}$$
+    \item By using binomial theorem, $$P(\text{undetected error}) = \sum_{k=0}^{n} \binom{n}{k} p^k (1-p)^{n-k} - (1-p)^n \text{, where $k$ is even}$$
+    $$= \frac{1+(1-2p)^n}{2} - (1-p)^n$$
+\end{enumerate}
+\end{homeworkProblem}
+
+
+
+\newpage
+\begin{homeworkProblem}[3]
+ In Monty Hall problem, now suppose the car is not placed randomly with equal probability behind the three doors. Instead, the car is behind door one with probability $p_{1}$, behind door two with probability $p_{2}$, and behind door three with probability $p_{3}$. Here $p_{1}+p_{2}+p_{3}=1$ and $p_{1} \geq p_{2} \geq p_{3}>0$. You are to choose one of the three doors,
+after which Monty will open a door he knows to conceal a goat. Monty always chooses randomly with equal probability among his options in those cases where your initial choice is correct. What strategy should you follow?
+
+\vspace{1cm}
+Denote $P_{\text{switch}}^k(\text{get car})$ as the probability of choosing the $k$th door and getting the car by switching, and $P_{\text{stay}}^k(\text{get car})$ as the probability of choosing the $k$th door and getting the car by staying.\\
+And $C_i$ as the event that the car is behind door $i$.\\
+
+\vspace{0.1cm}
+
+By LOTP, we have
+\begin{align*}
+    P_{\text{switch}}^1(\text{get car}) &= P_{\text{switch}}^1(\text{get car} | C_1) p_1 + P_{\text{switch}}^1(\text{get car} | C_2) p_2 + P_{\text{switch}}^1(\text{get car} | C_3) p_3\\
+    &= 0 + p_2 + p_3\\
+    &= p_2 + p_3
+\end{align*}
+and 
+\begin{align*}
+    P_{\text{stay}}^1(\text{get car}) &= P_{\text{stay}}^1(\text{get car} | C_1) p_1 + P_{\text{stay}}^1(\text{get car} | C_2) p_2 + P_{\text{stay}}^1(\text{get car} | C_3) p_3\\
+    &= p_1 + 0 + 0\\
+    &= p_1
+\end{align*}
+Similarly, we have
+$$
+    P_{\text{switch}}^2(\text{get car}) = p_1 + p_3
+$$
+$$
+    P_{\text{stay}}^2(\text{get car}) = p_2
+$$
+and
+$$
+    P_{\text{switch}}^3(\text{get car}) = p_1 + p_2
+$$
+$$
+    P_{\text{stay}}^3(\text{get car}) = p_3
+$$
+Since $p_1 \geq p_2 \geq p_3$, we have $p_1 + p_2 \geq p_1 + p_3 \geq p_2 + p_3$, which means $P_{\text{switch}}^3(\text{get car})$ is the largest probability to win.\\
+So the strategy is to choose the $3$rd door and then switch to the door not opened.\\
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+\begin{enumerate}[(a)]
+\item Consider the following 7 -door version of the Monty Hall problem. There are 7 doors, behind one of which there is a car (which you want), and behind the rest of which there are goats (which you don't want). Initially, all possibilities are equally likely for where the car is. You choose a door. Monty Hall then opens 3 goat doors, and offers you the option of switching to any of the remaining 3 doors.\\
+Assume that Monty Hall knows which door has the car, will always open 3 goat doors and offer the option of switching, and that Monty chooses with equal probabilities from all his choices of which goat doors to open. Should you switch? What is your probability of success if you switch to one of the remaining 3 doors?
+\item Generalize the above to a Monty Hall problem where there are $n \geq 3$ doors, of which Monty opens $m$ goat doors, with $1 \leq m \leq n-2$.
+
+\end{enumerate}
+
+\vspace{0.5cm}
+\begin{enumerate}[(a)]
+    \item Assume we pick the first door at first. Denote $C_i$ as the event that the car is behind door $i$.\\
+    \begin{itemize}
+        \item  If we stick to our first choice (i.e. not switch),
+        \begin{align*}
+            P(\text{get car}) &= P(\text{get car} | C_1) P(C_1) + P(\text{get car} | C_2) P(C_2) + \dots + P(\text{get car} | C_7) P(C_7)\\
+            &= P(C_1)\\
+            &= \frac{1}{7}
+        \end{align*}
+        \item If we switch to the one of the remaining 3 doors,
+        \begin{align*}
+            P(\text{get car}) &= P(\text{get car} | C_1) P(C_1) + P(\text{get car} | C_2) P(C_2) + \dots + P(\text{get car} | C_7) P(C_7)\\ 
+        \end{align*}
+        In this case, $P(\text{get car} | C_1) = 0$ and the rest $P(\text{get car} | C_i)$ for $i \neq 1$ are symmetry.\\
+        Consider $P(\text{get car} | C_2)$: denote $M_i,j,k$ as the event that Monty opens door $i,j,k$.\\
+        By LOTP, we have
+        \begin{align*}
+            P(\text{get car} | C_2) &= P(\text{get car} | C_2, M_{3,4,5}) P(C_2, M_{3,4,5}) + \dots + P(\text{get car} | C_2, M_{5, 6, 7}) P(C_2, M_{5,6,7})\\
+        \end{align*}
+        Since there are $\binom{5}{3} = 10$ ways for Monty to open 3 doors with goat among the remaining 5 doors with goat, so $P(C_2, M_{3,4,5})$ and the rest 9 probabilities of $P(C_2, M_{i,j,k})$ are all equal to $\frac{1}{10}$.\\
+        And $P(\text{get car} | C_2, M_{i,j,k}) = \frac{1}{3}$ because there remains 3 doors after Monty opens 3 doors with goat, and 1 of them is with car.\\
+        So $P(\text{get car} | C_2)$.and the rest $P(\text{get car} | C_i)$ for $i \neq 1$ are all equal to $\frac{1}{3}$.\\
+        Therefore,
+        \begin{align*}
+            P(\text{get car}) &= P(\text{get car} | C_2) P(C_2) + P(\text{get car} | C_3) P(C_3) + \dots + P(\text{get car} | C_7) P(C_7)\\
+            &= \frac{1}{7} \cdot \frac{1}{3} \cdot 6\\
+            &= \frac{2}{7}
+        \end{align*}
+        Which means the probability of success if we switch to one of the remaining 3 doors ($\frac{2}{7}$) is greater than if we stick to our first choice ($\frac{1}{7}$).\\
+        So we should switch. The probability of success if we switch to one of the remaining 3 doors is $\frac{2}{7}$.
+    \end{itemize}
+   
+    \item Similarly, the probability of success if we choose not to switch is $\frac{1}{n}$.\\
+    And the probability of success if we switch to one of the remaining $n-m$ doors is $\frac{n-1}{(n-m-1)n}$, which is greater than the probability of win by not switching. So we \textbf{should switch}.\\
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[5]
+$A / B$ testing is a form of randomized experiment that is used by many companies to learn about how customers will react to different treatments. For example, a company may want to see how users will respond to a new feature on their website (compared with how users respond to the current version of the website) or compare two different advertisements.\\
+As the name suggests, two different treatments, Treatment A and Treatment B, are being studied. Users arrive one by one, and upon arrival are randomly assigned to one of the two treatments. The trial for each user is classified as "success" (e.g., the user made a purchase) or "failure". The probability that the $n$th user receives Treatment A is allowed to depend on the outcomes for the previous users. This set-up is known as a \textit{two-armed bandit}.\\
+Many algorithms for how to randomize the treatment assignments have been studied. Here is an especially simple (but fickle) algorithm, called a "stay-with-a-winner" procedure:
+\begin{enumerate}[(i)]
+    \item Randomly assign the first user to Treatment A or Treatment B, with equal probabilities.
+    \item If the trial for the $n$th user is a success, stay with the same treatment for the $(n+1)$ st user; otherwise, switch to the other treatment for the $(n+1)$st user.
+\end{enumerate}
+Let $a$ be the probability of success for Treatment A, and $b$ be the probability of success for Treatment B. Assume that $a \neq b$, but that $a$ and $b$ are unknown (which is why the test is needed). Let $p_{n}$ be the probability of success on the $n$th trial and $a_{n}$ be the probability that Treatment A is assigned on the $n$th trial (using the above algorithm).
+\begin{enumerate}[(a)]
+\item Show that
+$$
+p_{n}=(a-b) a_{n}+b, a_{n+1}=(a+b-1) a_{n}+1-b
+$$
+\item  Use the results from (a) to show that $p_{n+1}$ satisfies the following recursive equation:
+$$
+p_{n+1}=(a+b-1) p_{n}+a+b-2 a b
+$$
+\item Use the result from (b) to find the long-run probability of success for this algorithm, $\lim _{n \rightarrow \infty} p_{n}$, assuming that this limit exists.
+\end{enumerate}
+
+\vspace{0.5cm}
+\begin{enumerate}[(a)]
+    \item Denote $S_n$ as the event that the $n$th trial is a success, $A_n$ as the event that Treatment A is assigned on the $n$th trial, and $B_n$ as the event that Treatment B is assigned on the $n$th trial.\\
+    \begin{align*}
+        p_n &= P(S_n)\\
+        &= P(S_n | A_n) P(A_n) + P(S_n | B_n) P(B_n)\\
+        &= a a_n + b (1-a_n)\\
+        &= (a-b) a_n + b
+    \end{align*}
+
+    \begin{align*}
+        a_{n+1} &= P(A_{n+1})\\
+        &= P(A_{n}) P(\text{success for Treatment A}) + P(B_{n}) P((\text{success for Treatment B})^c)\\
+        &= a_n a + (1-a_n) (1-b)\\
+        &= (a+b-1) a_n + 1-b
+    \end{align*}
+
+    \item \begin{align*}
+        p_{n+1} &= P(S_{n+1})\\
+        &= P(S_{n+1} | A_{n+1}) P(A_{n+1}) + P(S_{n+1} | B_{n+1}) P(B_{n+1})\\
+        &= a a_{n+1} + b (1-a_{n+1})\\
+        &= a ((a+b-1) a_n + 1-b) + b (1-((a+b-1) a_n + 1-b))\\
+        &= (a+b-1) p_n + a+b-2ab
+    \end{align*}
+
+    \item By using the result from (b), we have $$p_{n+1} = (a+b-1) p_n + a+b-2ab$$
+    When $n \rightarrow \infty$, denote $\lim_{n \rightarrow \infty} p_{n+1} = \lim_{n \rightarrow \infty}p_n = p$, so
+    \begin{align*}
+        p &= (a+b-1) p + a+b-2ab\\
+        p &= \frac{a+b-2ab}{2-a-b}
+    \end{align*}
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[6]
+     (\textbf{Optional Challenging Problem I}) By LOTP for problems with recursive structure, we generate many different equations.
+\begin{enumerate}[(a)]
+    \item Explain the principle behind the method of characteristic equation.
+    \item Solve the following difference equation:
+$$
+p \cdot f_{i+1}-f_{i}+q \cdot f_{i-1}=-1,1 \leq i \leq N-1
+$$
+where $0<p<1, q=1-p, N$ is a constant, $f_{0}=0, f_{N}=0$.
+\item Solve the following difference equation:
+$$
+f_{i+1}=b \cdot f_{i}+a \cdot f_{i-1}+h, i \geq 1
+$$
+where $h$ is a constant.
+\item Solve the following difference equation:
+$$
+f_{i+1}=b \cdot f_{i}+a \cdot f_{i-1}+g(i), i \geq 1
+$$
+where $g(i)$ is a function of $i$.
+
+\end{enumerate}
+     
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[7]
+    \textbf{Optional Challenging Problem II}
+    \begin{enumerate}[(a)]
+        \item An event $E_{n+1}$ is mutually independent of the set of events $E_{1}, \ldots, E_{n}$ if for any subset $I \subseteq[1, n]$
+$$
+P\left(E_{n+1} \mid \bigcap_{j \in I} E_{j}\right)=P\left(E_{n+1}\right)
+$$
+\item A dependence graph for the set of events $E_{1}, \ldots, E_{n}$ is a graph $G=(V, E)$ such that $V=\{1, \ldots, n\}$, and for $i=1, \ldots, n$, event $E_{i}$ is mutually independent of the events $\left\{E_{j} \mid(i, j) \notin E\right\}$.
+\item Assume there exist real numbers $x_{1}, \ldots, x_{n} \in[0,1]$ such that, for any $i(1 \leq i \leq n)$,
+$$
+P\left(E_{i}\right) \leq x_{i} \prod_{j:(i, j) \in E}\left(1-x_{j}\right)
+$$
+
+Then show the following inequality hold:
+$$
+P\left(\bigcap_{i=1}^{n} E_{i}^{c}\right) \geq \prod_{i=1}^{n}\left(1-x_{i}\right)
+$$
+\item Find the possible applications of the above inequality in the field of EECS.
+
+
+    \end{enumerate}
+\end{homeworkProblem}
+
+
+
+\end{document}

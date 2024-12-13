@@ -1,0 +1,501 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#05}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-11-05}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Nov. 5, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 5}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+A building has $n$ floors, labeled $1,2, \ldots, n$. At the first floor, $k$ people enter the elevator, which is going up and is empty before they enter. Independently, each decides which of floors $2,3, \ldots, n$ to go to and presses that button (unless someone has already pressed it).
+\begin{enumerate}[(a)]
+\item  Assume for this part only that the probabilities for floors $2,3, \ldots, n$ are equal. Find the expected number of stops the elevator makes on floors $2,3, \ldots, n$.
+\item Generalize (a) to the case that floors $2,3, \ldots, n$ have probabilities $p_{2}, \ldots, p_{n}$ (respectively); you can leave your answer as a finite sum.
+\end{enumerate}
+
+\vspace{4pt}
+\begin{enumerate}
+    \item[(a)] 
+    Let $X_i$ be the indicator r.v. for the event that the elevator stops at the $i$th floor. $X_i = 1$ denotes the case that stops at the $i$th floor, otherwise $X_i = 0$. And let $X$ be the number of stops. 
+    So $X = X_2 + X_3 + \cdots + X_n$
+    
+    \[
+    E(X_i) = P(\text{at least one person stop at } i\text{th floor})
+    = 1 - \left( \frac{n - 2}{n - 1} \right)^k.
+    \]
+    
+    So we have
+    \[
+    E(X) = E(X_2 + X_3 + \cdots + X_n)
+    \]
+    \[
+    = E(X_2) + E(X_3) + \cdots + E(X_n)
+    \]
+    \[
+    = (n - 1) \left[ 1 - \left( \frac{n - 2}{n - 1} \right)^n \right]
+    \]
+
+    \item[(b)] 
+    
+    \[
+    E(X_i) = P(\text{at least one person stop at } i\text{th floor})
+    = 1 - (1 - p_i)^k.
+    \]
+    \[
+    E(X) = E(X_2 + X_3 + \cdots + X_n) = \sum_{i=2}^n [1 - (1 - p_i)^k] = n - 1 - \left( \sum_{i=2}^n (1 - p_i)^k \right)
+    \]
+\end{enumerate}
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2]
+Suppose there are $n$ types of toys, which you are collecting one by one, with the goal of getting a complete set. When collecting toys, the toy types are random (as is sometimes the case, for example, with toys included in cereal boxes or included with kids' meals from a fast food restaurant). Assume that each time you collect a toy, it is equally likely to be any of the $n$ types. Let $N$ denote the number of toys needed until you have a complete set. Find $\operatorname{Var}(N)$.
+
+\vspace{1cm}
+Let $N_k$ be the additional number of toys collected until the $k$ th new toy type is collected. So $N = N_1 + N_2 + \cdots + N_n$. \\
+$$N_k \sim Geom(p = \frac{n-k+1}{n})$$
+So $$Var(N_k) = \frac{1-p}{p^2} = \frac{n(k - 1)}{(n-k+1)^2}$$
+So $$Var(N) =  Var(\sum_{k=1}^nN_k) = \sum_{k=1}^n \frac{n(k - 1)}{(n-k+1)^2} = \sum_{i = 1}^{n}\frac{ni}{(n - i)^2}$$
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[3]
+Given a six-sided dice, let $X$ denote the number obtained by rolling the dice one time. The PMF of $X$ is: $P(X=1)=P(X=2)=\frac{1}{7}, P(X=3)=P(X=4)=\frac{1}{5}$, $P(X=5)=\frac{2}{35}, P(X=6)=\frac{9}{35}$. Now the dice is rolled five times independently. What is more likely: a sum of 24 or a sum of 25 ?
+
+\vspace{1cm}
+Let $S$ be the sum of the five rolls. We want to compare $P(S = 24)$ and $P(S = 25)$.\\
+The PGF of $X$ is $$G_X(t) = \sum_{k = 1}^{6}P(X = k)t^k = \frac{1}{7}t + \frac{1}{7}t^2 + \frac{1}{5}t^3 + \frac{1}{5}t^4 + \frac{2}{35}t^5 + \frac{9}{35}t^6$$.
+$$E(t^X) = G_s(t) = (G_X(t))^5 = (\frac{1}{7}t + \frac{1}{7}t^2 + \frac{1}{5}t^3 + \frac{1}{5}t^4 + \frac{2}{35}t^5 + \frac{9}{35}t^6)^5$$
+So the coefficient of $t^{24}$ in $G_s(t)$ is $P(S = 24)$, and the coefficient of $t^{25}$ in $G_s(t)$ is $P(S = 25)$.\\
+By calculation, $$P(S=24) = \frac{375916}{10504375}$$ and $$P(S=25) = \frac{1340537}{52521875}$$
+So $P(S=24) > P(S=25)$, a sum of 24 is more likely.
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+Given a random variable $X \sim \operatorname{Pois}(\lambda)$ where $\lambda>0$, show that for any non-negative integer $k$, we have the following identity:
+$$
+E\left[\binom{X}{k}\right]=\frac{\lambda^{k}}{k!}
+$$
+
+\vspace{1cm}
+By LOTUS, 
+\begin{align*}
+    E\left[\binom{X}{k}\right] &= \sum_{x=k}^{\infty} \frac{x!}{k!(x-k)!} e^{-\lambda} \frac{\lambda^x}{x!} \\
+    &= \sum_{x=k}^{\infty} e^{-\lambda} \frac{\lambda^k}{k!} \frac{\lambda^{x-k}}{(x-k)!} \\
+    &= e^{-\lambda} \frac{\lambda^k}{k!} \sum_{x=k}^{\infty} \frac{\lambda^{x-k}}{(x-k)!} \\
+    &= e^{-\lambda} \frac{\lambda^k}{k!} \sum_{y=0}^{\infty} \frac{\lambda^{y}}{y!} \\
+    &= e^{-\lambda} \frac{\lambda^k}{k!} e^{\lambda} \\
+    &= \frac{\lambda^k}{k!}
+\end{align*}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[5]
+\begin{enumerate}[(a)]
+\item  Use LOTUS to show that for $X \sim \operatorname{Pois}(\lambda)$ and any function $g$,
+$$
+E(X g(X))=\lambda E(g(X+1))
+$$
+
+This is called the Stein-Chen identity for the Poisson.
+\item  Find the moment $E\left(X^{4}\right)$ for $X \sim \operatorname{Pois}(\lambda)$ by using the identity from (a) with the fact that $X$ has mean $\lambda$ and variance $\lambda$.
+\end{enumerate}
+
+\vspace{1cm}
+\begin{enumerate}
+    \item[(a)] From $X \sim \text{Pois}(\lambda)$ we have $P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \, k \in \mathbb{N}$. We have
+    
+    \[
+    LHS = \sum_{x=0}^{\infty} xg(x) \frac{\lambda^x e^{-\lambda}}{x!}
+    \]
+    \[
+    = \lambda \sum_{x=0}^{\infty} g(x) \frac{\lambda^{(x-1)} e^{-\lambda}}{(x-1)!}
+    \]
+    
+    \[
+    = \lambda \sum_{y=0}^{+\infty} g(y + 1) \frac{\lambda^y e^{-\lambda}}{y!}
+    \]
+    \[
+    = \lambda E[g(X + 1)] = RHS
+    \]
+
+    \item[(b)] Let $g(X) = X^3$, by the equation in (a), we have
+    
+    \[
+    E(X^4) = \lambda E[(X + 1)^3]
+    \]
+    \[
+    = \lambda [E(X^3) + 3E(X^2) + 3E(X) + 1]
+    \]
+    \[
+    = \lambda E(X^3) + \lambda [3(\lambda + \lambda^2) + 3\lambda + 1]
+    \]
+    \[
+    = \lambda E(X^3) + 3\lambda^3 + 6\lambda^2 + \lambda
+    \]
+
+    \[
+    E(X^3) = \lambda E[(X + 1)^2]
+    \]
+    \[
+    = \lambda [E(X^2) + E(2X) + 1]
+    \]
+    \[
+    = \lambda (\lambda + \lambda^2 + 2\lambda + 1)
+    \]
+    \[
+    = \lambda^3 + 3\lambda^2 + \lambda,
+    \]
+
+    So we have
+
+    \[
+    E(X^4) = \lambda^4 + 6\lambda^3 + 7\lambda^2 + \lambda
+    \]
+\end{enumerate}
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[6]
+Suppose a fair coin is tossed repeatedly, and we obtain a sequence of H and T ( H denotes Head and T denotes Tail). Let $N$ denote the number of tosses to observe the first occurrence of the pattern "HTHT". Find $E(N)$ and $\operatorname{Var}(N)$.
+
+\vspace{1cm}
+Let $P(H) = p$, $P(T) = 1 - P(H) = 1 - p = q$ and $p_k = P(N = k)$, $k = 0, 1, 2, \dots$. We have
+$$p_0 = p_1 = p_2 = p_3 = 0$$ $$p_4 = p_5 = p^2 q^2$$
+Define $S_i$ as the result of the $i$th toss.
+
+\[
+p_k = P(N = k) = P(N = k, S_1 = H) + P(N = k, S_1 = T)
+\]
+where
+\[
+P(N = k, S_1 = H) = P(N = k, S_1 = H, S_2 = H) + P(N = k, S_1 = H, S_2 = T).
+\]
+\[
+P(N = k, S_1 = T) = P(S_1 = T)P(N = k - 1) = qp_{k-1}
+\]
+Since we have
+
+\[
+P(N = k, S_1 = H, S_2 = H) 
+= P(N = k - 1, S_1 = H) P(S_1 = H) 
+= p (P(N = k - 1) - P(N = k - 1, S_1 = T))
+\]
+\[
+= p (p_{k - 1} - q p_{k - 2})
+= p p_{k - 1} - pq p_{k - 2}
+\]
+
+\[
+P(N = k, S_1 = H, S_2 = T)
+= P(N = k, S_1 = H, S_2 = T, S_3 = H) + P(N = k, S_1 = H, S_2 = T, S_3 = T)
+\]
+\[
+= P(S_1 = H) P(S_2 = T) P(S_3 = H) P(N = k - 3, S_1 = H)
++ P(S_1 = H) P(S_2 = T) P(S_3 = T) P(N = k - 3)
+\]
+\[
+= p_{k - 3} - p^2 q^2 p_{k - 4}.
+\]
+So
+\[
+p_k = (p + q) p_{k - 1} - pq p_{k - 2} + (p^2 q + pq^2) p_{k - 3} - p^2 q^2 p_{k - 4}.
+\]
+
+The PGF of $N$
+
+\[
+G_N(t) = E \left[t^N\right] = p_4 t^4 + \sum_{k=5}^{\infty} p_k t^k
+\]
+
+\[
+= p_4 t^4 + \sum_{k=5}^{\infty} ((p + q) p_{k - 1} - pq p_{k - 2} + (p^2 q + pq^2) p_{k - 3} - p^2 q^2 p_{k - 4}) t^k
+\]
+
+\[
+= p_4t^4 + ((p + q)t - pqt^2 + (p^2q + pq^2) t^3 - p^2q^2t^4) g(t)
+\]
+
+Therefore, we have
+
+\[
+g(t) = p^2 q^2 t^4 + ((p + q)t - pq t^2 + (p^2 q + pq^2) t^3 - p^2 q^2 t^4) \cdot g(t)
+\]
+
+Therefore,
+
+\[
+g(t) = \frac{t^4}{16 - 16t + 4t^2 - 4t^3 + t^4}
+\]
+
+\[
+E(N) = g'(t) \big|_{t=1} = \frac{64t^4 - 48t^3 + 8t^5 - 4t^6}{(16 - 16t + 4t^2 - 4t^3 + t^4)^2} \big|_{t=1} = 20
+\]
+
+\[
+\text{Var}(N) = g''(1) + g'(1) - (g'(1))^2 = 656 + 20 - 400 = 276.
+\]
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[7]
+People are arriving at a party one at a time. While waiting for more people to arrive they entertain themselves by comparing their birthdays. Let $X$ be the number of people needed to obtain a birthday match, i.e., before person $X$ arrives there are no two people with the same birthday, but when person $X$ arrives there is a match.
+
+Assume for this problem that there are $365$ days in a year, all equally likely. By the result of the birthday problem form Chapter 1, for $23$ people there is a $50.7\%$ chance of a birthday match (and for $22$ people there is a less than $50\%$ chance). But this has
+to do with the median of $X$; we also want to know the mean of $X$, and in this problem we will find it, and see how it compares with $23$.
+\begin{enumerate}[(a)]
+    \item A median of an r.v. $Y$ is a value m for which $P(Y \leq m) \geq 1/2$ and $P(Y \geq m) \geq 1/2$. Every distribution has a median, but for some distributions it is not unique. Show that $23$ is the unique median of $X$.
+    \item Show that $X = I_1+I_2+ \cdots +I_{366}$, where $I_j$ is the indicator r.v. for the event $X \geq j$. Then find $E(X)$ in terms of $p_j$'s defined by $p_1 = p_2 = 1$ and for $3 \leq j \leq 366$,
+\begin{equation*}
+	p_j = (1 - \frac1{365})(1 - \frac2{365})\cdots(1 - \frac{j-2}{365})
+\end{equation*}
+    \item Compute $E(X)$ numerically.
+
+    \item Find the variance of $X$, both in terms of the $p_j$'s and numerically.
+
+\end{enumerate}
+Hint:What is $I^2_i$, and what is $I_iI_j$ for $i < j$? Use this to simplify the expansion
+\begin{equation*}
+	X^2 = I_1^2 + \cdots + I_{366}^2 + 2\sum_{j=2}^{366}\sum_{i=1}^{j-1}I_iI_j.
+\end{equation*}
+
+Note: In addition to being an entertaining game for parties, the birthday problem has many applications in
+computer science, such as in a method called the birthday attack in cryptography. It can be shown that if
+there are $n$ days in a year and $n$ is large, then $E(X) \approx \sqrt{\frac{\pi n}{w}}$. In Volume 1 of his masterpiece \textit{The Art of Computer Programming}, Don Knuth shows that an even better approximation is
+\begin{equation*}
+    E(X) \approx \sqrt{\frac{\pi n}{2}}+\frac{2}{3}+\sqrt{\frac{\pi}{288 n}} .
+\end{equation*}
+
+\vspace{1cm}
+\begin{enumerate}[(a)]
+    \item Denote that the number of birthday match is $N$. Since in the corresponding number of samples is relatively large and the probability is small, we have
+    
+    \[
+    P(\text{At least one birthday match}) = P(N \geq 1) = 1 - P(N = 0) \approx 1 - e^{\lambda},\lambda = \binom{m}{2} p\]  where $m$ is the number of people, and $p$ is the probability.
+    
+    \[
+    P(X \leq 23) \approx 1 - e^{\lambda} \approx 0.5002 \geq 0.5.
+    \]
+    \[
+    P(X \geq 23) \approx e^{\lambda}
+    = e^{\binom{22}{2} \cdot \frac{1}{365}} \approx 0.531 \geq 0.5
+    \]
+    
+    Thus, 23 is the unique median of $X$.
+    
+    \item 
+    Since meaning no birthday match has occurred among the first $j-1$ people, but a match occurs when the $j$th person arrives. So $X = \sum_{j = 1}^{366}I_j$ 
+    \[
+    E(X) = E(I_1 + I_2 + \cdots + I_{366})
+    \]
+    \[
+    = E(I_1) + E(I_2) + \cdots + E(I_{366})
+    \]
+    \[
+    = \sum_{j=1}^{366} p_j = \sum_{j=1}^{366} (1 - \frac1{365})(1 - \frac2{365})\cdots(1 - \frac{j-2}{365})
+    \]
+
+    \item $$E(X) = \sum_{j=1}^{366} p_j  = \sum_{j=1}^{366} (1 - \frac1{365})(1 - \frac2{365})\cdots(1 - \frac{j-2}{365})\approx 24.62$$
+
+    \item \[
+    E(X^2) = E\left( I_1^2 + I_2^2 + \dots + I_{366}^2 + 2 \sum_{j=2}^{366} \sum_{i=1}^{j-1} I_i I_j \right)
+    \]
+
+    \[
+    = \sum_{i = 1}^{366}E(I_i^2) + 2 E\left( \sum_{j=2}^{366} \sum_{i=1}^{j-1} I_j \right)
+    \]
+
+    \[
+    = \sum_{j=1}^{366} p_j + 2 \sum_{j=1}^{366} (j - 1) E(I_j)
+    \]
+
+    \[
+    = \sum_{j=1}^{366} (2j - 1) p_j.
+    \]
+
+
+
+    \[
+    \text{Var}(X) = E(X^2) - [E(X)]^2 \approx 148.64.
+    \]
+    
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[8] (\textbf{Optional Challenging Problem})
+\begin{enumerate}[(a)]
+\item
+Let $W$ be a bounded non-negative integer-valued random variable. If for all integer $k \geq 0$,
+$$
+E\left[\binom{W}{k}\right] \approx \frac{\lambda^{k}}{k!}
+$$
+
+Show that
+$$
+P(W=k) \approx e^{-\lambda} \frac{\lambda^{k}}{k!}
+$$
+
+\item  There are $n$ people in a room. Assume each person's birthday is equally likely to be any of the 365 days of the year (we exclude February 29), and that peoples birthdays are independent (we assume there are no twins in the room). When the probability that three or more people in the group have the same birthday is $1 / 2$, find $n$.
+\end{enumerate}
+\end{homeworkProblem}
+
+\end{document}

@@ -1,0 +1,457 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{fdsymbol}
+
+
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#08}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-11-26}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 3, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 7}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+Let $X$ and $Y$ be two continuous random variables with joint PDF
+
+$$
+f_{X, Y}(x, y)= \begin{cases}c x^{2} y & \text { if } 0 \leq y \leq x \leq 1 \\ 0 & \text { otherwise. }\end{cases}
+$$
+
+\begin{enumerate}[(a)]
+    \item Find the value of constant $c$.
+    \item Find the conditional probability $P\left(\left.Y \leq \frac{X}{4} \right\rvert\, Y \leq \frac{X}{2}\right)$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item $$\int_{0}^{1} \, dx \int_{0}^{x} c x^{2} y \, dy  = 1$$
+    $$\int_{0}^{1}\frac{cx^4}{2} \, dx = 1$$
+    $$\frac{c}{10} = 1$$
+    $$\therefore c = 10$$
+
+    \item \begin{align*}
+        P(Y \leq \frac{X}{4} \, | \, Y \leq \frac{X}{2}) &= \frac{P(Y \leq \frac{X}{4} \cap Y \leq \frac{X}{2})}{P(Y \leq \frac{X}{2})}\\
+        &= \frac{P(Y \leq \frac{X}{4})}{P(Y \leq \frac{X}{2})}\\
+        &= \frac{\int_{0}^{1} \, dx \int_{0}^{\frac{x}{4}} 10 x^{2} y \, dy}{\int_{0}^{1} \, dx \int_{0}^{\frac{x}{2}} 10 x^{2} y \, dy}\\
+        &= \frac{\frac{c}{32 \times 5}}{\frac{c}{8 \times 5}}\\
+        &= \frac{1}{4}
+    \end{align*}
+\end{enumerate}
+
+\end{homeworkProblem}
+\newpage
+
+\begin{homeworkProblem}[2]
+Let $X$ and $Y$ be two integer random variables with joint PMF
+$$
+P_{X, Y}(x, y)= \begin{cases}\frac{1}{6 \cdot 2^{\min (x, y)}} & \text { if } x, y \geq 0,|x-y| \leq 1 \\ 0 & \text { otherwise }\end{cases}
+$$
+	
+\begin{enumerate}[(a)]
+    \item 
+    Find the marginal distributions of $X$ and $Y$.
+    \item
+    Are $X$ and $Y$ independent?   
+    \item
+    Find $P(X=Y)$.  
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+    \item When $X = 0$, $$P_X(x) = P_{X,Y}(0, 0) + P_{X, Y}(0, 1) = \frac{1}{3}$$
+    When $X > 0$, $$P_X(x) = P_{X,Y}(x, x-1) + P_{X, Y}(x, x) + P_{X, Y}(x, x + 1)= \frac{1}{6 \cdot 2^{x-1}} + \frac{2}{6 \cdot 2^x} = \frac{4}{6 \cdot 2^x}$$
+    Otherwise $P_X(x) = 0$.\\
+    So the marginal distribution of $X$ is
+    $$P_X(x) = \begin{cases}
+        \frac{1}{3} & x = 0\\
+        \frac{4}{6 \cdot 2^x} & x > 0\\
+        0 & \text{otherwise}
+    \end{cases}$$
+
+    By symmetry, the marginal distribution of $Y$ is
+    $$P_Y(y) = \begin{cases}
+        \frac{1}{3} & y = 0\\
+        \frac{4}{6 \cdot 2^y} & y > 0\\
+        0 & \text{otherwise}
+    \end{cases}$$
+
+    \item $$P_{X, Y}(0, 0) = \frac{1}{6}$$
+    $$P_X(0) \cdot P_Y(0) = \frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}$$
+    $$P_{X, Y}(0, 0) \neq P_X(0) \cdot P_Y(0)$$
+    So $X$ and $Y$ are not independent.
+
+    \item Since $$P(X = Y)  = P(X = Y - 1) = P(X = Y + 1)$$
+    and $$P(X = Y) + P(X = Y - 1) + P(X = Y + 1) = 1$$
+    So $$P(X = Y) = \frac{1}{3}$$
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[3]
+Let $X$ and $Y$ be i.i.d. $\mathcal{N}(0,1)$, and let $S$ be a random sign 1 or -1 , with equal probabilities independent of ( $X, Y$ ).
+	
+\begin{enumerate}[(a)]
+	\item  Determine whether or not $(X, Y, X+Y)$ is Multivariate Normal.
+	\item  Determine whether or not $(X, Y, S X+S Y)$ is Multivariate Normal.
+	\item  Determine whether or not $(S X, S Y)$ is Multivariate Normal.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+\item $(X, Y, X+Y)$ is Multivariate Normal. For any $a, b, c \in \mathbb{R}$,
+\[
+aX + bY + c(X + Y) = (a+c)X + (b+c)Y,
+\]
+which is a linear combination of independent normally distributed variables, hence Normal.
+
+\item $(X, Y, SX+SY)$ is not Multivariate Normal. Let $Z = X + Y + SX + SY = (1 + S)X + (1 + S)Y$.
+\begin{align*}
+Z &= 0 \text{ when } S = -1 \\
+P(Z = 0) &= P(S = -1) = \frac{1}{2}
+\end{align*}
+Thus, $Z$ has a point mass at 0, which is inconsistent with a Normal distribution.
+
+\item $(SX, SY)$ is Multivariate Normal. Since $(X,Y)$ is identically distributed as $(-X,-Y)$.
+\begin{align*}
+P(SX + SY \leq k) &= P(SX + SY \leq k, S = 1) + P(SX + SY \leq k, S = -1) \\
+&= P(X + Y \leq k|S = 1)P(S = 1) + P(-X - Y \leq k|S = -1)P(S = -1) \\
+&= \frac{1}{2}P(X + Y \leq k) + \frac{1}{2}P(X + Y \geq -k) \\
+&= \frac{1}{2}P(X + Y \leq k) + \frac{1}{2}P(X + Y \leq k) \\
+&= P(X + Y \leq k).
+\end{align*}
+Hence, $(SX, SY)$ is equally distributed as Bivariate Normal. \\
+Therefore, $(SX, SY)$ is Multivariate Normal.
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[4]
+Let $Z_{1}, Z_{2}$ be two i.i.d. random variables satisfying standard normal distributions, i.e., $Z_{1}, Z_{2} \sim \mathcal{N}(0,1)$. Define
+
+$$
+\begin{aligned}
+& X=\sigma_{X} Z_{1}+\mu_{X} \\
+& Y=\sigma_{Y}\left(\rho Z_{1}+\sqrt{1-\rho^{2}} Z_{2}\right)+\mu_{Y}
+\end{aligned}
+$$
+
+where $\sigma_{X}>0, \sigma_{Y}>0,-1<\rho<1$.
+\begin{enumerate}[(a)]
+    \item Show that $X$ and $Y$ are bivariate normal.
+    \item Find the correlation coefficient between $X$ and $Y$, i.e., $\operatorname{Corr}(X, Y)$.
+    \item Find the joint PDF of $X$ and $Y$.
+\end{enumerate}
+
+\solution
+\begin{enumerate}[(a)]
+\item Consider any linear combination $aX + bY$ for $a,b \in \mathbb{R}$:
+\begin{align*}
+aX + bY &= a(\sigma_X Z_1 + \mu_X) + b(\sigma_Y(\rho Z_1 + \sqrt{1-\rho^2} Z_2) + \mu_Y) \\
+&= (a\sigma_X + b\sigma_Y\rho)Z_1 + b\sigma_Y\sqrt{1-\rho^2}Z_2 + a\mu_X + b\mu_Y
+\end{align*}
+This is a linear combination of independent normal random variables $Z_1$ and $Z_2$. Therefore, $aX + bY$ follows a normal distribution for any $a$ and $b$.
+
+\item 
+\begin{align*}
+Cov(X,Y) &= Cov(\sigma_X Z_1 + \mu_X, \sigma_Y(\rho Z_1 + \sqrt{1-\rho^2} Z_2) + \mu_Y) \\
+&= \sigma_X \sigma_Y Cov(Z_1, \rho Z_1 + \sqrt{1-\rho^2} Z_2) \\
+&= \sigma_X \sigma_Y (\rho Var(Z_1) + \sqrt{1-\rho^2}Cov(Z_1, Z_2)) \\
+&= \sigma_X \sigma_Y \rho
+\end{align*}
+Therefore,
+\[
+Corr(X,Y) = \frac{Cov(X,Y)}{\sqrt{Var(X)Var(Y)}} = \frac{\sigma_X \sigma_Y \rho}{\sigma_X \sigma_Y} = \rho
+\]
+
+\item 
+\[
+f_{Z_1,Z_2}(z_1,z_2) = f_{Z_1}(z_1) f_{Z_2}(z_2) = \frac{1}{2\pi}e^{-\frac{z_1^2 + z_2^2}{2}}
+\]
+Since
+\begin{align*}
+Z_1 &= \frac{X - \mu_X}{\sigma_X} \\
+Z_2 &= \frac{Y - \mu_Y}{\sigma_Y\sqrt{1-\rho^2}} - \frac{\rho(X - \mu_X)}{\sigma_X\sqrt{1-\rho^2}}
+\end{align*}
+
+By applying the change of variables formula:
+\[
+f_{X,Y}(x,y) = f_{Z_1,Z_2}(z_1,z_2) \cdot |J|
+\]
+Thus,
+\begin{align*}
+f_{X,Y}(x,y) &= \left|\frac{\partial(Z_1, Z_2)}{\partial(X, Y)}\right| f_{Z_1,Z_2}(z_1, z_2) \\[10pt]
+&= \left|\begin{array}{cc}
+\frac{\partial z_1}{\partial x} & \frac{\partial z_1}{\partial y} \\
+\frac{\partial z_2}{\partial x} & \frac{\partial z_2}{\partial y}
+\end{array}\right| f_{Z_1,Z_2}(z_1, z_2) \\[10pt]
+&= \left|\begin{array}{cc}
+\frac{1}{\Sigma_X} & 0 \\[6pt]
+-\frac{\rho}{\sqrt{1-\rho^2}\Sigma_X} & \frac{1}{\sqrt{1-\rho^2}\Sigma_Y}
+\end{array}\right| f_{Z_1,Z_2}(z_1, z_2) \\[10pt]
+&= \frac{1}{\Sigma_X \Sigma_Y \sqrt{1-\rho^2}} f_{Z_1,Z_2}(z_1, z_2) \\[10pt]
+&= \frac{1}{\Sigma_X \Sigma_Y \sqrt{1-\rho^2}} f_{Z_1,Z_2}\left(\frac{x - \mu_X}{\Sigma_X}, \frac{y - \mu_Y}{\sqrt{1-\rho^2}\Sigma_Y} - \rho\frac{x - \mu_X}{\sqrt{1-\rho^2}\Sigma_X}\right) \\[10pt]
+&= \frac{1}{2\pi\Sigma_X \Sigma_Y \sqrt{1-\rho^2}} e^{-\frac{(\frac{x-\mu_X}{\Sigma_X})^2 + (\frac{y-\mu_Y}{\sqrt{1-\rho^2}\Sigma_Y} - \rho\frac{x-\mu_X}{\sqrt{1-\rho^2}\Sigma_X})^2}{2}} \\[10pt]
+&= \frac{1}{2\pi\Sigma_X \Sigma_Y \sqrt{1-\rho^2}} e^{-\frac{(\frac{x-\mu_X}{\Sigma_X})^2 - 2\rho(\frac{x-\mu_X}{\Sigma_X})(\frac{y-\mu_Y}{\Sigma_Y}) + (\frac{y-\mu_Y}{\Sigma_Y})^2}{2(1-\rho^2)}}.
+\end{align*}
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}[5]
+\begin{enumerate}[(a)]
+	\item Let $X$ and $Y$ be i.i.d. $\mathcal{N}(0,1)$, and $Z=\frac{X}{Y}$. Find the PDF of $Z$.	
+	\item Let $X$ and $Y$ be i.i.d. $\operatorname{Unif}(0,1), W=X \cdot Y$, and $Z=\frac{X}{Y}$. Find the joint PDF of $(W, Z)$.
+	\item A point $(X, Y)$ is picked at random uniformly in the unit circle. Find the joint PDF of $R$ and $X$, where $R=\sqrt{X^{2}+Y^{2}}$.
+    \item A point $(X, Y, Z)$ is picked uniformly at random inside the unit ball of $\mathbb{R}^{3}$. Find the joint PDF of $Z$ and $R$, where $R=\sqrt{X^{2}+Y^{2}+Z^{2}}$.
+\end{enumerate}
+\solution
+\begin{enumerate}[(a)]
+\item Let $X = R\cos(\theta)$ and $Y = R\sin(\theta)$ where
+\[
+R = \sqrt{X^2 + Y^2}, \quad \theta = \tan^{-1}\left(\frac{Y}{X}\right).
+\]
+
+The joint PDF of $X$ and $Y$ is:
+
+\[
+f_{X,Y}(x,y) = \frac{1}{2\pi}e^{-\frac{x^2+y^2}{2}}
+\]
+Since
+\[
+x = r\cos(\theta), \quad y = r\sin(\theta), \quad J = r.
+\]
+$Z = \tan(\theta)$ and $\frac{d}{dz}\tan^{-1}(z) = \frac{1}{1+z^2}$.
+
+The PDF of $Z$ is:
+\[
+f_Z(z) = f_\Theta(\tan^{-1}(z)) \left|\frac{d}{dz}\tan^{-1}(z)\right| = \frac{1}{\pi(1+z^2)}.
+\]
+
+\item The PDF of $f_X(x)$ and $f_Y(y)$, is:
+\[
+f_X(x) = f_Y(y) = 1 \text{ for } x,y \in [0,1].
+\]
+
+\[
+X = \sqrt{WZ}, Y = \sqrt{\frac{W}{Z}}.
+\]
+
+The Jacobian determinant is:
+\[
+J = \begin{vmatrix}
+\frac{1}{2}Z^{1/2}W^{-1/2} & \frac{1}{2}W^{1/2}Z^{-1/2} \\
+\frac{1}{2}Z^{-1/2}W^{-1/2} & -\frac{1}{2}W^{1/2}Z^{-3/2}
+\end{vmatrix} = -\frac{1}{2}Z^{-1}.
+\]
+Therefore
+\[
+f_{W,Z}(w,z) = f_{X,Y}(x,y)|J| = 1 \cdot \left|-\frac{1}{2}z^{-1}\right| = \frac{1}{2z},
+\]
+for $x,y \in [0,1]$. And we have
+\[
+f_{W,Z}(w,z) = \frac{1}{2z}
+\]
+for $w \in (0,1)$ and $z \in \left(\frac{w}{1-w}, \frac{1-w}{w}\right)$.
+
+\item Let $R = \sqrt{X^2 + Y^2}$ Given that the point $(X,Y)$ is picked uniformly at random, we have $f_{X,Y}(x,y) = \frac{1}{\pi}$.
+
+\[
+X = R\cos\Theta, \quad Y = R\sin\Theta
+\]
+
+The Jacobian of this transformation is $r$. Therefore, the joint distribution of $R$ and $\Theta$ is:
+
+\[
+f_{R,\Theta}(r,\theta) = f_{X,Y}(r\cos\theta, r\sin\theta) \cdot r = \frac{1}{\pi} \cdot r = \frac{r}{\pi}, \quad 0 \leq r \leq 1, 0 \leq \theta < 2\pi
+\]
+
+The joint PDF $f_{R,X}(r,x)$ can be obtained by:
+
+\[
+f_{R,X}(r,x) = \frac{2r}{\pi\sqrt{r^2 - x^2}}, \quad |x| < r < 1, -1 < x < 1
+\]
+
+\item The point $(X,Y,Z)$ is chosen uniformly within the unit ball. The volume of the unit ball in $\mathbb{R}^3$ is $\frac{4\pi}{3}$, so the uniform density inside the ball is $\frac{3}{4\pi}$.
+
+Let
+\[
+R = \sqrt{X^2 + Y^2 + Z^2}, \quad \theta = \arctan\left(\frac{Y}{X}\right), \quad \varphi = \arccos\left(\frac{Z}{R}\right)
+\]
+
+The Jacobian of this transformation is $R^2\sin\varphi$. Therefore, the joint PDF in spherical coordinates is:
+
+\[
+f_{R,\varphi,\theta}(r,\varphi,\theta) = \frac{3}{4\pi}r^2\sin\varphi, \quad 0 \leq r \leq 1, 0 \leq \varphi \leq \pi, 0 \leq \theta < 2\pi
+\]
+
+Therefore, the joint PDF of $R$ and $Z$ is:
+
+\[
+f_{R,Z}(r,z) = \frac{3}{2}r, \quad |z| \leq r, r \leq 1
+\]
+\end{enumerate}
+\end{homeworkProblem}
+
+
+\newpage
+\begin{homeworkProblem}[6] (\textbf{Optional Challenging Problem})\\
+Let $X$ and $Y$ be i.i.d. $\operatorname{Unif}(0,1)$, and $Z=\frac{X}{Y}$. Find the probability that the integer close to $Z$ is even.
+
+\end{homeworkProblem}
+\end{document}
