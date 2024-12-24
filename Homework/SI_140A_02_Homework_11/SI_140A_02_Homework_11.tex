@@ -1,0 +1,476 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#11}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-12-24}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 11:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 24, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 11}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+\begin{homeworkProblem}[1]
+A coin with probability $p$ of Heads is flipped repeatedly, where $p$ is a known constant, with $0<p<1$.
+\begin{enumerate}[(a)]
+\item What is the expected number of flips until the pattern $H T$ is observed?
+\item What is the expected number of flips until the pattern $H H$ is observed?
+\end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}
+    \item[(a)] The first pattern "HT" can be interpreted as "Wait for Heads, then wait for the first Tails following the initial Heads." 
+    
+    Since the expected number of flips until the first Heads is $\frac{1}{p}$, the expected number of flips until the first Tails following the first Heads is $\frac{1}{1-p}$.
+
+    Therefore, the expected value is $\frac{1}{p} + \frac{1}{1-p}$.
+
+    \item[(b)] Let $X$ represent the waiting time for HH, and let's define our conditions based on the outcome of the first toss. 
+
+    \[E(X) = E(X|H)p + E(X|T)(1 - p) = E(X|H)p + (1 + E(X))(1 - p).\]
+
+    To determine $E(X|H)$, we consider the outcome of the second toss:
+
+    \[E(X|H) = E(X|HH)p + E(X|HT)(1 - p) = 2p + (2 + E(X))(1 - p).\]
+
+    Solving this system for $E(X)$, we obtain:
+
+    \[E(X) = \frac{1}{p} + \frac{1}{p^2}.\]
+\end{enumerate}
+
+\newpage
+
+\begin{homeworkProblem}[2]
+    Given two random variables $X$ and $Y$, the corresponding joint PDF is
+    $$
+    f_{X, Y}(x, y)= \begin{cases}x+y & \text { if } 0 \leq x \leq 1,0 \leq y \leq 1 \\ 0 & \text { Otherwise }\end{cases}
+    $$
+    Find $E[Y \mid X]$ and $L[Y \mid X]$.
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+
+$$f_X(x) = \int_0^1 f_{X,Y}(x,y) dy = \int_0^1 (x+y) dy = xy + \frac{y^2}{2}\Big|_0^1 = x + \frac{1}{2}, 0 \leq x \leq 1$$
+$$f_{Y|X}(y|x) = \frac{f_{X,Y}(x,y)}{f_X(x)} = \frac{x+y}{x+\frac{1}{2}}, 0 \leq y \leq 1$$
+
+\begin{align*}
+E[Y|X=x] &= \int_0^1 y \cdot f_{Y|X}(y|x) dy \\
+&= \int_0^1 y \cdot \frac{x+y}{x+\frac{1}{2}} dy \\
+&= \frac{1}{x+\frac{1}{2}} \int_0^1 (xy + y^2) dy \\
+&= \frac{1}{x+\frac{1}{2}} \left[xy^2/2 + y^3/3\right]_0^1 \\
+&= \frac{1}{x+\frac{1}{2}} \left(x/2 + 1/3\right) \\
+&= \frac{3x+2}{6x+3}
+\end{align*}
+
+So $$E[Y \mid X] = \frac{3X + 2}{6X + 3}$$
+
+The LMMSE estimator $L[Y \mid X]$ is given by:
+$L[Y|X] = E[Y] + \frac{Cov(X,Y)}{Var(X)}(X - E[X])$
+
+\begin{align*}
+E[X] &= \int_0^1 x \cdot f_X(x) dx = \int_0^1 x(x+\frac{1}{2}) dx \\
+&= [\frac{x^3}{3} + \frac{x^2}{4}]_0^1 = \frac{1}{3} + \frac{1}{4} = \frac{7}{12}
+\end{align*}
+
+Due to symmetry of the joint PDF, E[Y] = E[X] = $\frac{7}{12}$
+
+\begin{align*}
+E[XY] &= \int_0^1 \int_0^1 xy(x+y) dy dx \\
+&= \int_0^1 x [\frac{xy^2}{2} + \frac{y^3}{3}]_0^1 dx \\
+&= \int_0^1 (x^2/2 + x/3) dx = [\frac{x^3}{6} + \frac{x^2}{6}]_0^1 = \frac{1}{3}
+\end{align*}
+
+$$Cov(X,Y) = E[XY] - E[X]E[Y] = \frac{1}{3} - (\frac{7}{12})^2 = -\frac{1}{144}$$
+
+\begin{align*}
+E[X^2] &= \int_0^1 x^2(x+\frac{1}{2}) dx = \frac{1}{4} + \frac{1}{6} = \frac{5}{12} \\
+Var(X) &= E[X^2] - (E[X])^2 = \frac{5}{12} - (\frac{7}{12})^2 = \frac{11}{144}
+\end{align*}
+
+\begin{align*}
+L[Y|X] &= E[Y] + \frac{Cov(X,Y)}{Var(X)}(X - E[X]) \\
+&= \frac{7}{12} + \frac{-1/144}{11/144}(X - \frac{7}{12}) \\
+&= \frac{7 - X}{11}
+\end{align*}
+
+\newpage
+
+\begin{homeworkProblem}[3]
+     Let $X$ be the height of a randomly chosen adult man, and $Y$ be his father's height, where $X$ and $Y$ have been standardized to have mean 0 and standard deviation 1. Suppose that $(X, Y)$ is Bivariate Normal, with $X, Y \sim \mathcal{N}(0,1)$ and $\operatorname{Corr}(X, Y)=\rho$.
+     \begin{enumerate}[(a)]
+         \item Let $y=a x+b$ be the equation of the best line for predicting $Y$ from $X$ (in the sense of minimizing the mean squared error), e.g., if we were to observe $X=1.3$ then we would predict that $Y$ is $1.3 a+b$. Now suppose that we want to use $Y$ to predict $X$, rather than using $X$ to predict $Y$. Give and explain an intuitive guess for what the slope is of the best line for predicting $X$ from $Y$.
+         \item Find a constant $c$ (in terms of $\rho$ ) and an r.v. $V$ such that $Y=c X+V$, with $V$ independent of $X$.\\
+            Hint: Start by finding $c$ such that $\operatorname{Cov}(X, Y-c X)=0$.
+         \item Find a constant $d$ (in terms of $\rho$ ) and an r.v. $W$ such that $X=d Y+W$, with $W$ independent of $Y$.
+         \item Find $E(Y \mid X)$ and $E(X \mid Y)$.
+         \item Reconcile (a) and (d), giving a clear and correct intuitive explanation.
+     \end{enumerate}
+         
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item The parameter $\rho$ represents the rate of change of the second variable with respect to the first. We can interpret $\rho$ as the slope of the line, i.e., $a = \rho$. To predict $X$ from $Y$, we consider the inverse of the original line. In basic algebra, the inverse line's slope is the reciprocal of the original slope. Therefore, the required slope is $\frac{1}{\rho}$.
+
+    \item To find $V = Y - cX$ that is independent of $X$, we utilize the given hint:
+    \[
+    0 = \text{Cov}(X, Y - cX) = \text{Cov}(X, Y) - c\text{Var}(X) = \rho - c.
+    \]
+    Thus, we conclude $c = \rho$ is the only candidate for the constant $c$.
+    
+    To verify the independence of $X$ and $V$, observe that $Y - \rho X$ is also Normally distributed (being a linear combination of two Normal variables). The fact that two Normal random variables that are uncorrelated are also independent confirms our result.
+
+    \item Following the same reasoning as in part (b), we can conclude that $d = \rho$.
+
+    \item Using the definition of conditional density function:
+    \[
+    f_{Y|X}(y | x) = \frac{f(x,y)}{f(x)} = 
+    \frac{\frac{1}{2\pi\sqrt{1-\rho^2}} \exp\left(-\frac{1}{2(1-\rho^2)}(x^2 + y^2 - 2\rho xy)\right)}
+    {\frac{1}{\sqrt{2\pi}} \exp\left(-\frac{x^2}{2}\right)}
+    \]
+    
+    Simplifying:
+    \[
+    f_{Y|X}(y | x) = \frac{1}{\sqrt{2\pi(1-\rho^2)}} \exp\left(-\frac{(y-\rho x)^2}{2(1-\rho^2)}\right)
+    \]
+    
+    This shows that:
+    \[
+    Y | X = x \sim \mathcal{N}(\rho x, 1-\rho^2)
+    \]
+    
+    By symmetry, we can also conclude that $E(X | Y) = \rho Y$.
+
+    \item Given that the means of $X$ and $Y$ are zero, we can express:$X = \alpha Y$ for some $\alpha$. Then, we have:
+    \[
+    X = \alpha E(Y | X) = \alpha \rho X
+    \]
+    Since $X \neq 0$ almost surely, we can conclude that $\alpha = \frac{1}{\rho}$, proving the claim.
+\end{enumerate}
+\newpage
+
+\begin{homeworkProblem}[4]
+Show the following orthogonality properties of MMSE:
+
+    \begin{enumerate}[(a)]
+        \item For any function $\phi(\cdot)$, one has
+        
+        $$
+        E[(Y-E[Y \mid X]) \phi(X)]=0
+        $$
+        \item If the function $g(X)$ satisfied
+
+        $$
+        E[(Y-g(X)) \phi(X)]=0, \forall \phi(\cdot)
+        $$
+        
+        then $g(X)=E(Y \mid X)$.
+    \end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item Define the conditional expectation $E[Y|X]$ as $\hat{Y}$:
+    \[
+    \hat{Y} = E[Y|X]
+    \]
+    
+    We want to show that for any function $\phi(X)$:
+    \[
+    E[(Y - \hat{Y})\phi(X)] = 0
+    \]
+    
+    Consider the expectation $E[(Y - \hat{Y})\phi(X)]$:
+    \[
+    E[(Y - \hat{Y})\phi(X)] = E[E[(Y - \hat{Y})\phi(X)|X]] = \phi(X)E[(Y - \hat{Y})|X]
+    \]
+    
+    Since $\hat{Y} = E[Y|X]$, we have:
+    \[
+    E[(Y - \hat{Y})|X] = E[Y|X] - E[Y|X] = 0
+    \]
+    
+    Therefore:
+    \[
+    E[(Y - \hat{Y})\phi(X)] = 0
+    \]
+
+    \item Let's start with the assumption:
+    \[
+    E[(Y - g(X))\phi(X)] = 0
+    \]
+    for all functions $\phi(X)$.
+    
+    Choose $\phi(X) = g(X) - E[Y|X]$. Then:
+    \[
+    E[(Y - g(X))(g(X) - E[Y|X])] = 0
+    \]
+    
+    Expanding this expectation:
+    \[
+    E[Yg(X) - YE[Y|X] - g(X)^2 + g(X)E[Y|X]] = 0
+    \]
+    
+    Using the properties of conditional expectation:
+    \[
+    E[Yg(X)] - E[E[Y|X]E[Y|X]] - E[g(X)^2] + E[E[Y|X]g(X)] = 0
+    \]
+    
+    Given that $E[Y|X]$ is the best (in the mean-square error sense) predictor of $Y$ given $X$, $g(X)$ must equal $E[Y|X]$ to minimize the mean squared error. Therefore:
+    \[
+    g(X) = E[Y|X]
+    \]
+\end{enumerate}
+
+\newpage
+
+\begin{homeworkProblem}[5]
+    Given a coin with the probability $p$ of landing heads.
+$p$ is unknown and we need to estimate its value through data.
+In our data collection model, we have $n$ independent tosses, result of each toss is either Head or Tail.
+Let $X$ denote the number of heads in the total $n$ tosses.
+Now we conduct experiments to collect data and find $X=k$.
+Then we need to find $\hat{p}$, the estimation of $p$.
+
+\begin{enumerate}[(a)]
+
+\item
+Assume $p$ is an unknown constant. Find $\hat{p}$ through the MLE (Maximum Likelihood Estimation) rule.
+
+\item
+Assume $p$ is a random variable with a prior distribution $p \sim \operatorname{Beta}(a, b)$, where $a$ and $b$ are known constants. Find $\hat{p}$ through the MAP (Maximum a Posterior Probability) rule.
+
+\item
+Assume $p$ is a random variable with a prior distribution $p \sim \operatorname{Beta}(a, b)$, where $a$ and $b$ are known constants.
+Find $\hat{p}$ through the MMSE (Minimal Mean Squared Error) rule.
+
+\end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item Let $X_i$ be the outcome of $i$th toss. Then $X_1, \ldots, X_n \overset{i.i.d.}{\sim} \text{Bern}(p)$, where $p$ is unknown.
+    
+    The PMF of $X_i$ is:
+    \[
+    P_{X_i}(x_i; p) = p^{x_i}(1-p)^{1-x_i}
+    \]
+    
+    The likelihood function is:
+    \[
+    P_X(x; p) = \prod_{i=1}^n P_{X_i}(x_i; p) = p^k(1-p)^{n-k}
+    \]
+    
+    The log-likelihood function is:
+    \[
+    g(p) = \log P_X(x; p) = k \log p + (n - k) \log(1-p)
+    \]
+    
+    To find $\hat{p}_{MLE}$, we maximize $g(p)$:
+    \[
+    g'(p) = \frac{k}{p} - \frac{n-k}{1-p}, \quad g''(p) = -\frac{k}{p^2} - \frac{n-k}{(1-p)^2} \leq 0
+    \]
+    
+    Setting $g'(p) = 0$, we get:
+    \[
+    \hat{p}_{MLE} = \frac{k}{n}
+    \]
+
+    \item The posterior distribution is:
+    \[
+    f_{p|X=k} \propto p^{a+k-1}(1-p)^{b+n-k-1}, \quad p \in (0,1)
+    \]
+    
+    The MAP estimator is:
+    \[
+    \hat{p}_{MAP} = \arg\max_p f_{p|X=k} = \arg\max_p \log(f_{p|X=k})
+    \]
+    
+    Let $g(p) = (a+k-1)\log p + (b+n-k-1)\log(1-p)$. To maximize:
+    \[
+    g'(p) = \frac{a+k-1}{p} - \frac{b+n-k-1}{1-p}, \quad g''(p) = -\frac{a+k-1}{p^2} - \frac{b+n-k-1}{(1-p)^2} < 0
+    \]
+    
+    Setting $g'(p^*) = 0$, we get:
+    \[
+    \hat{p}_{MAP} = p^* = \frac{a+k-1}{a+b+n-2}
+    \]
+
+    \item Given prior $p \sim \text{Beta}(a,b)$ and $X|p \sim \text{Bin}(n,p)$, the posterior is:
+    \[
+    \Theta|X = k \sim \text{Beta}(a+k, b+n-k)
+    \]
+    
+    The MMSE estimation is the posterior mean:
+    \[
+    \hat{p}_{MMSE} = E(p|X = k) = \frac{a+k}{a+b+n}
+    \]
+\end{enumerate}
+
+\newpage
+\begin{homeworkProblem}[6](\textbf{Optional Challenging Problem})
+Use two different methods to show that if $X$ and $Y$ are jointly Normal random variables, then
+
+$$
+E[Y \mid X]=L[Y \mid X]=E(Y)+\frac{\operatorname{Cov}(X, Y)}{\operatorname{Var}(X)}(X-E(X))
+$$
+\end{homeworkProblem}
+
+
+\end{document}

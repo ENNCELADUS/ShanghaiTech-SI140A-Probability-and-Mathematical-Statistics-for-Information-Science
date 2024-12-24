@@ -198,13 +198,54 @@ $$
 \newpage
 
 \begin{homeworkProblem}[3]
-     Let $X_{1} \sim \operatorname{Expo}\left(\lambda_{1}\right), X_{2} \sim \operatorname{Expo}\left(\lambda_{2}\right)$ and $X_{3} \sim \operatorname{Expo}\left(\lambda_{3}\right)$ be independent.
-     \begin{enumerate}[(a)]
-         \item Find $E\left(X_{1} \mid X_{1}>2024\right)$
-         \item Find $E\left(X_{1} \mid X_{1}<1997\right)$
-         \item Find $E\left(X_{1}+X_{2}+X_{3} \mid X_{1}>1997, X_{2}>2014, X_{3}>2025\right)$ in terms of $\lambda_{1}, \lambda_{2}, \lambda_{3}$.
-     \end{enumerate}
-         
+    Let $X_{1} \sim \operatorname{Expo}\left(\lambda_{1}\right), X_{2} \sim \operatorname{Expo}\left(\lambda_{2}\right)$ and $X_{3} \sim \operatorname{Expo}\left(\lambda_{3}\right)$ be independent.
+    \begin{enumerate}[(a)]
+        \item Find $E\left(X_{1} \mid X_{1}>2024\right)$
+        \item Find $E\left(X_{1} \mid X_{1}<1997\right)$
+        \item Find $E\left(X_{1}+X_{2}+X_{3} \mid X_{1}>1997, X_{2}>2014, X_{3}>2025\right)$ in terms of $\lambda_{1}, \lambda_{2}, \lambda_{3}$.
+    \end{enumerate}
+        
+    \vspace{1cm}
+    \solution
+    \begin{enumerate}[(a)]
+        \item Since the memoryless property of exponential distribution, we have
+        $$ E(X_1 \mid X_1 > 2024) = 2024 + E(X_1 - 2024 \mid X_1 > 2024) = 2024 + E(X_1) = 2024 + \frac{1}{\lambda_1}$$
+
+        \item The conditional expectation \( E(X_1 \mid X_1 < 1997) \) can be derived as follows by LOTE:
+
+        \[
+        E(X_1 \mid X_1 < 1997) = \frac{E(X_1) - E(X_1 \mid X_1 > 1997) P(X_1 > 1997)}{P(X_1 < 1997)}.
+        \]
+
+        Substitute \( E(X_1 \mid X_1 > 1997) \), using the memoryless property of the exponential distribution:
+
+        \[
+        E(X_1 \mid X_1 > 1997) = 1997 + E(X_1)
+        \]
+
+        So we have:
+
+        \begin{align*}
+            E(X_1 \mid X_1 < 1997) &= \frac{(1997 + E(X_1))P(X_1 > 1997)}{P(X_1 < 1997)}\\
+            &= 1997 + E(X_1) - \frac{1997}{P(X_1 < 1997)}.
+        \end{align*}
+        
+        So the result is:
+        \[
+        E(X_1 \mid X_1 < 1997) = 1997 + \frac{1}{\lambda_1} - \frac{1997}{1 - e^{-\lambda_1 \cdot 1997}}.
+        \]
+
+        \item Since $X_1, X_2, X_3$ are independent, we have
+    \begin{align*}
+        &E(X_1 + X_2 + X_3 \mid X_1 > 1997, X_2 > 2014, X_3 > 2025) \\
+        &= E(X_1 \mid X_1 > 1997, X_2 > 2014, X_3 > 2025) + E(X_2 \mid X_1 > 1997, X_2 > 2014, X_3 > 2025) \\
+        &\quad + E(X_3 \mid X_1 > 1997, X_2 > 2014, X_3 > 2025) \\
+        &= E(X_1 \mid X_1 > 1997) + E(X_2 \mid X_2 > 2014) + E(X_3 \mid X_3 > 2025) \\
+        &= E(X_1 - 1997 \mid X_1 > 1997) + E(X_2 - 2014 \mid X_2 > 2014) + E(X_3 - 2025 \mid X_3 > 2025) + 6036\\
+        &= E(X_1) + E(X_2) + E(X_3) + 6036\\
+        &= \frac{1}{\lambda_1} + \frac{1}{\lambda_2} + \frac{1}{\lambda_3} + 6036
+    \end{align*}
+    \end{enumerate}
 \end{homeworkProblem}
 
 \newpage
@@ -220,6 +261,76 @@ $$
         \item Find $E[X \mid Y=y]$ and $\operatorname{Var}[X \mid Y=y]$ for $0 \leq y \leq 1$.
         \item Find $E[X \mid Y]$ and $\operatorname{Var}[X \mid Y]$.
     \end{enumerate}
+
+    \vspace{1cm}
+    \solution
+    \begin{enumerate}[(a)]
+        \item \begin{align*}
+            f_X(x) &= \int_{-\infty}^{\infty} 6xy \, dy \\ 
+            &= \int_{0}^{\sqrt{x}} 6xy \, dy\\
+            &= 3x^2
+        \end{align*}
+        \begin{align*}
+            f_Y(y) &= \int_{-\infty}^{\infty} 6xy \, dx \\ 
+            &= \int_{y^2}^{1} 6xy \, dx\\
+            &= 3y - 3y^5
+        \end{align*}
+        Since $f_{X, Y}(x, y) \neq f_X(x) f_Y(y)$, $X$ and $Y$ are not independent.
+
+        \item
+        \[
+        E[X \mid Y = y] = \int_{-\infty}^{\infty} x f_{X|Y}(x|y) \, dx,
+        \]
+
+        \[
+        f_{X|Y}(x|y) = \frac{f_{X,Y}(x,y)}{f_Y(y)} = \frac{2x}{1 - y^4}.
+        \]
+
+        So we have:
+        \[
+        f_{X|Y}(x|y) =
+        \begin{cases}
+        \frac{2x}{1 - y^4} & \text{if } y^2 \leq x \leq 1, \\
+        0 & \text{otherwise}.
+        \end{cases}
+        \]
+
+        Therefore,
+        \begin{align*}
+        E[X \mid Y = y] &= \int_{-\infty}^{\infty} x f_{X|Y}(x|y) \, dx \\
+            &= \int_{y^2}^1 x \frac{2x}{1 - y^4} \, dx \\
+            &= \frac{2(1 - y^6)}{3(1 - y^4)} \\
+            &= \frac{2}{3} \cdot \frac{1 + y^2 + y^4}{1 + y^2}.
+        \end{align*}
+
+        Since
+        \[
+        \begin{aligned}
+        E[X^2 \mid Y = y] &= \int_{-\infty}^{\infty} x^2 f_{X|Y}(x|y) \, dx \\
+            &= \int_{y^2}^1 x^2 \frac{2x}{1 - y^4} \, dx \\
+            &= \frac{1 - y^8}{2(1 - y^4)} \\
+            &= \frac{1 + y^4}{2},
+        \end{aligned}
+        \]
+        so we have,
+        \[
+        \begin{aligned}
+        \text{Var}[X \mid Y = y] &= E[X^2 \mid Y = y] - (E[X \mid Y = y])^2 \\
+            &= \frac{1 + y^4}{2} - \left( \frac{2(1 - y^6)}{3(1 - y^4)} \right)^2 \\
+            &= \frac{1 + y^4}{2} - \frac{4}{9} \cdot \frac{(1 + y^2 + y^4)^2}{(1 + y^2)^2}.
+        \end{aligned}
+        \]
+
+        \item Based on the results in (b), we have
+        \[
+        E[X \mid Y] = \frac{2}{3} \cdot \frac{1 + Y^2 + Y^4}{1 + Y^2},
+        \]
+        and
+        \[
+        \text{Var}[X \mid Y] = \frac{1 + Y^4}{2} - \frac{4}{9} \cdot \frac{(1 + Y^2 + Y^4)^2}{(1 + Y^2)^2}.
+        \]
+
+    \end{enumerate}
 \end{homeworkProblem}
 
 \newpage
@@ -229,6 +340,52 @@ $$
     \begin{enumerate}[(a)]
         \item Find $H(X)$ for $X \sim \operatorname{Geom}(p)$.
         \item Let $X$ and $Y$ be i.i.d. discrete r.v.s. Show that $P(X=Y) \geq 2^{-H(X)}$.
+    \end{enumerate}
+
+    \vspace{1cm}
+    \solution
+    \begin{enumerate}[(a)]
+        \item The PMF of \( X \) is \( P(X = k) = p(1-p)^k \). So the entropy of \( X \) is:
+        \begin{align*}
+        H(X) &= - \sum_{k=0}^{\infty} p(1-p)^k \log_2 \left( p(1-p)^k \right) \\
+            &= -p \sum_{k=0}^{\infty} (1-p)^k \log_2 (1-p) - p \log_2 p \sum_{k=0}^{\infty} (1-p)^k \\
+            &= -\log_2 p - \frac{1-p}{p} \log_2 (1-p).
+        \end{align*}
+
+        \item Since \( X \) and \( Y \) are i.i.d random variables, we have
+        \[
+        \begin{aligned}
+        P(X = Y) &= \sum_{k=0}^{\infty} P(X = Y \mid Y = k) \cdot P(Y = k) \\
+            &= \sum_{k=0}^{\infty} P(X = k) \cdot P(Y = k) \\
+            &= \sum_{k=0}^{\infty} p_k^2.
+        \end{aligned}
+        \]
+
+        Denote \( Z \) as a discrete random variable that takes values \( p_k \) with probabilities \( P(Z = p_k) = p_k \). The expectation of \( Z \) is then:
+
+        \[
+        E(Z) = \sum_{k=0}^{\infty} p_k \cdot p_k = \sum_{k=0}^{\infty} p_k^2 = P(X = Y).
+        \]
+
+        By Jensen's inequality, we have:
+
+        \[
+        E(\log Z) \leq \log(E(Z)).
+        \]
+
+        So we have:
+        \[
+        \sum_{k=0}^{\infty} p_k \log_2 p_k \leq \log_2 \left( \sum_{k=0}^{\infty} p_k^2 \right).
+        \]
+
+        \[
+        -H(X) \leq \log_2 P(X = Y).
+        \]
+
+        \[
+        P(X = Y) \geq 2^{-H(X)}.
+        \]
+'
     \end{enumerate}
 \end{homeworkProblem}
 
@@ -245,6 +402,65 @@ Find the $1-\delta$ confidence interval for $p$, then discuss the impacts of $\d
     \item  Method 1: Adopt Chebyshev inequality to find the $1-\delta$ confidence interval for $p$, then discuss the impacts of $\delta$ and $N$.
     \item Method 2: Adopt Hoeffding bound to find the $1-\delta$ confidence interval for $p$, then discuss the impacts of $\delta$ and $N$.
     \item Discuss the pros and cons of the above two methods.
+\end{enumerate}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item Since $X_i \sim \text{Bern}(p)$, we have $\mathbb{E}[X_i] = p$ and $\mathbb{V}[X_i] = p(1-p)$. Therefore, $\mathbb{E}[\hat{p}] = p$ and $\mathbb{V}[\hat{p}] = \frac{p(1-p)}{N}$. 
+    And
+    \[
+    P(p \in [\hat{p} - \varepsilon, \hat{p} + \varepsilon]) \geq 1 - \delta \Leftrightarrow P(|\hat{p} - p| \geq \varepsilon) \leq \delta.
+    \]
+    Applying Chebyshev's inequality, we have
+    \[
+    P(|\hat{p} - p| \geq \varepsilon) \leq \frac{p(1-p)}{N\varepsilon^2} \Rightarrow \delta = \frac{p(1-p)}{N\varepsilon^2}, \varepsilon = \sqrt{\frac{p(1-p)}{N\delta}}
+    \]
+    This relationship illustrates the interplay between $\delta$, $\varepsilon$, and $N$:
+    \begin{enumerate}[1. ]
+        \item Impact of $\delta$: As $\delta$ decreases (higher confidence), $\varepsilon$ increases for a fixed $N$. This means that higher confidence requires wider error margins when the sample size is constant.
+        \item Impact of $N$: Increasing $N$ allows for simultaneous improvement in both confidence and accuracy:
+        \begin{enumerate}
+            \item For a fixed $\delta$, larger $N$ reduces $\varepsilon$, improving estimation accuracy.
+            \item For a fixed $\varepsilon$, larger $N$ allows for smaller $\delta$, narrowing the confidence interval.
+        \end{enumerate}
+        \item Trade-off: For a given $N$, there's an inverse relationship between $\delta$ and $\varepsilon$, representing a trade-off between confidence and accuracy.
+    \end{enumerate}
+In summary, $N$ affects both the "estimation accuracy" (through $\varepsilon$) and the "estimation confidence" (through $\delta$), while $\delta$ directly influences the precision of our estimate for a given sample size.
+
+\item Applying Hoeffding's inequality, we have
+\[
+P(|\hat{p} - p| \geq \varepsilon) \leq 2e^{-2N\varepsilon^2} 
+\]
+\[
+\delta = 2e^{-2N\varepsilon^2}, \varepsilon = \sqrt{\frac{\ln(2/\delta)}{2N}}
+\]
+The impact of $\delta$ and $N$ are similar to (a).
+
+\item \noindent\textbf{Chebyshev's Inequality}
+\textbf{Advantages:}
+    \begin{itemize}
+        \item Provides a sharp and general bound without requiring additional assumptions.
+        \item Can be further refined when extra distributional information, such as polynomial moments, is available.
+    \end{itemize}
+\textbf{Disadvantages:}
+    \begin{itemize}
+        \item Requires the existence of moments up to the second order.
+        \item Exhibits a relatively slow quadratic convergence rate.
+    \end{itemize}
+
+
+\noindent\textbf{Hoeffding's Inequality}
+\textbf{Advantages:}
+    \begin{itemize}
+        \item Achieves an exponential convergence rate.
+        \item Does not rely on assumptions about the existence of higher-order moments.
+    \end{itemize}
+\textbf{Disadvantages:}
+    \begin{itemize}
+        \item Applicable only to sub-Gaussian distributions, such as bounded random variables.
+        \item Generally not tight when the variance is small.
+    \end{itemize}
 \end{enumerate}
 \end{homeworkProblem}
 
