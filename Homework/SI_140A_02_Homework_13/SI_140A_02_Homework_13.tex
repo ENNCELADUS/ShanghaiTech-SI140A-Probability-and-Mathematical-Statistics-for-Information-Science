@@ -1,0 +1,356 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#13}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2025-01-07}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 11:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Jan. 7, 2025, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 13}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+
+\begin{homeworkProblem}[1]
+Given a Markov chain with state-transition diagram shown as follows:
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{hw13_1.png}
+\end{center}
+(a)
+Is this chain irreducible?\\[2px]
+(b)
+Is this chain aperiodic?\\[2px]
+(c)
+Find the stationary distribution of this chain.\\[2px]
+(d)
+Is this chain reversible?
+\end{homeworkProblem}
+
+\solution
+\begin{enumerate}[(a)]
+    \item The transition matrix is:
+    \[
+    Q = \begin{pmatrix}
+        \frac{1}{2} & \frac{1}{4} & \frac{1}{4} \\
+        \frac{1}{3} & 0 & \frac{2}{3} \\
+        \frac{1}{2} & \frac{1}{2} & 0 \\
+        \end{pmatrix}
+    \]
+    Since all the entries of $Q$ are positive except the diagonal entries, the chain is irreducible.
+
+    \item The period of state $1$, $2$, $3$ are $d(1) = 1$, $d(2) = gcd\{2, 3\} = 1$, $d(3) = gcd\{3, 2\} = 1$. \\
+    Since $d(i) = 1$ for all $i$, the chain is aperiodic. 
+
+    \item \begin{align*}
+        \mathbf{s} Q &= \mathbf{s} \\
+        \mathbf{s}(Q - I) &= 0 \\
+    \end{align*}
+    We have the following equations:
+    \[    
+    \begin{pmatrix}
+        s_1 & s_2 & s_3
+    \end{pmatrix}
+    \begin{pmatrix}
+        -\frac{1}{2} & \frac{1}{4} & \frac{1}{4} \\
+        \frac{1}{3} & -1 & \frac{2}{3} \\
+        \frac{1}{2} & \frac{1}{2} & -1 \\
+    \end{pmatrix}
+    = 0
+    \]
+    \[
+    \begin{cases}
+        -\frac{1}{2}s_1 + \frac{1}{3}s_2 + \frac{1}{2}s_3 = 0 \\
+        \frac{1}{4}s_1 - s_2 + \frac{1}{2}s_3 = 0 \\
+        \frac{1}{4}s_1 + \frac{2}{3}s_2 - s_3 = 0
+    \end{cases}
+    \]
+    Solving the equations, we have $s_1 = \frac{16}{35}$, $s_2 = \frac{9}{35}$, $s_3 = \frac{2}{7}$.
+    
+    So the stationary distribution is $\mathbf{s} = \begin{pmatrix}
+        \frac{16}{35} & \frac{9}{35} & \frac{2}{7}
+    \end{pmatrix}$.
+
+    \item If the chain is reversible, there's a probability solution $\pi$ such that:
+    \[
+    \begin{cases}
+        \pi_1 q_{1,2} = \pi_2 q_{2,1} \\
+        \pi_1 q_{1,3} = \pi_3 q_{3,1} \\
+        \pi_2 q_{2,3} = \pi_3 q_{3,2} \\
+    \end{cases}
+    \]
+    \[
+    \begin{cases}
+        \frac{1}{4} \pi_1 = \frac{1}{3} \pi_2 \\
+        \frac{1}{4} \pi_1 = \frac{1}{2} \pi_3 \\
+        \frac{2}{3} \pi_2 = \frac{1}{2} \pi_3 \\
+    \end{cases}
+    \]
+    However, the equations have only one solution of $\pi = \begin{pmatrix}
+        0 & 0 & 0
+    \end{pmatrix}$, which doesn't satisfy the condition $\sum_{i} \pi_i = 1$.
+    Therefore, the chain is not reversible.
+    \end{enumerate}
+
+\newpage
+\begin{homeworkProblem}[2]
+Given a Markov chain with state-transition diagram shown as follows:
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{hw13_1.png}
+\end{center}
+(a) Find \(P(X_{9}=3 \mid X_{8}=1)\) and \(P(X_{8}=2 \mid X_{7}=3)\).\\[2px]
+(b) If \(P(X_{0}=3) = \frac{1}{2}\), find \(P(X_{0}=3, X_{1}=1, X_{2}=2, X_{4}=3)\).\\[2px]
+(c) Find \(E(X_{8} \mid X_{6}=2)\).\\[2px]
+(d) Find \(\operatorname{Var}(X_{7} \mid X_{5}=3)\).\\[2px]
+\end{homeworkProblem}
+
+\solution
+\begin{enumerate}[(a)]
+    \item The transition matrix of the chain is
+    \[
+    Q = \begin{pmatrix}
+        \frac{1}{2} & \frac{1}{4} & \frac{1}{4} \\
+        \frac{1}{3} & 0 & \frac{2}{3} \\
+        \frac{1}{2} & \frac{1}{2} & 0 \\
+        \end{pmatrix}
+    \]
+    So $P(X_{9}=3 \mid X_{8}=1) = q_{1,3} = \frac{1}{4}$.\\
+    $P(X_{8}=2 \mid X_{7}=3) = q_{3,2} = \frac{1}{2}$.
+
+    \item \[
+    Q^2 = \begin{pmatrix}
+        \frac{11}{24} & \frac{1}{4} & \frac{7}{24} \\
+        \frac{1}{2} & \frac{5}{12} & \frac{1}{12} \\
+        \frac{5}{12} & \frac{1}{8} & \frac{11}{24} \\
+        \end{pmatrix}
+    \]
+    \begin{align*}
+        P(X_{0}=3, X_{1}=1, X_{2}=2, X_{4}=3) 
+        &= P(X_{0}=3)P(X_{1}=1 \mid X_{0}=3)P(X_{2}=2 \mid X_{1}=1)P(X_{4}=3 \mid X_{2}=2)\\
+        &= \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{4} \cdot \frac{1}{12} \\
+        &= \frac{1}{192}
+    \end{align*}
+    \item 
+    \begin{align*}
+        E(X_8 \mid X_6 = 2) &= \sum_{i = 1}^{3} i P(X_8 = i \mid X_6 = 2 )\\
+        &= \frac{1}{2} + 2 \cdot \frac{5}{12} + 3 \cdot \frac{1}{12} \\
+        &= \frac{19}{12}
+    \end{align*}
+
+    \item Similar to (c), we have:
+    \begin{align*}
+        E(X_7 \mid X_5 = 3) &= \frac{5}{12} + 2 \cdot \frac{1}{8} + 3 \cdot \frac{11}{24} \\
+        &= \frac{49}{24}
+    \end{align*}
+    \begin{align*}
+        E(X_7^2 \mid X_5 = 3) &= \frac{5}{12} + 4 \cdot \frac{1}{8} + 9 \cdot \frac{11}{24} \\
+        &= \frac{121}{24}
+    \end{align*}
+    Therefore, $$\Var(X_7 \mid X_5 = 3) = E(X_7^2 \mid X_5 = 3) - (E(X_7 \mid X_5 = 3))^2 = \frac{121}{24} - (\frac{49}{24})^2 = \frac{503}{576}$$
+
+\end{enumerate}
+
+
+\newpage
+\begin{homeworkProblem}[3]
+There are two urns with a total of \(2N\) distinguishable balls. Initially, the first urn has \(N\) white balls and the second urn has \(N\) black balls. At each stage, we pick a ball at random from each urn and interchange them. Let \(X_{n}\) be the number of black balls in the first urn at time \(n\). This is a Markov chain on the state space \(\{0,1,\ldots,N\}\).\\[4px]
+(a) Find the transition probabilities of the chain.\\[2px]
+(b) Find the stationary distribution of the chain.\\[2px]
+
+\end{homeworkProblem}
+
+\solution
+\begin{enumerate}[(a)]
+    \item 
+The transition probabilities $q_{i,j} = P(X_{n+1} = j \mid X_n = i)$ for the Markov chain $\{X_n\}$ are:
+
+\[
+P(i,j) = \begin{cases}
+(\frac{N-i}{N})^2 = \frac{(N-i)^2}{N^2} & \text{if } j = i+1 \\[10pt]
+2 \cdot \frac{i}{N} \cdot \frac{N-i}{N} = \frac{2i(N-i)}{N^2} & \text{if } j = i \\[10pt]
+(\frac{i}{N})^2 = \frac{i^2}{N^2} & \text{if } j = i-1 \\[10pt]
+0 & \text{otherwise}
+\end{cases}
+\]
+
+for $i, j \in \{0, 1, 2, \ldots, N\}$.
+
+
+\item
+\[ \pi_i \,P(i,j) = \pi_j \,P(j,i) \quad \text{for all } i,j. \]
+
+\[ \pi_i \,P(i \to i+1) = \pi_{i+1}\,P(i+1 \to i). \]
+
+\[ \pi_{i+1} = \pi_i \,\frac{(N-i)^2}{(i+1)^2}. \]
+
+\[ \pi_i = \pi_0 \; \frac{N^2}{1^2} \cdot \frac{(N-1)^2}{2^2} \cdot \frac{(N-2)^2}{3^2} \;\dots\; \frac{(N-i+1)^2}{i^2} . \]
+
+A combinatorial rearrangement shows:
+
+\[ \pi_i = \pi_0 \,\binom{N}{i}^2. \]
+
+Hence $\pi_i$ is proportional to $\binom{N}{i}^2$.
+
+We must ensure $\sum_{i=0}^N \pi_i = 1$. Because $\pi_i = \pi_0 \,\binom{N}{i}^2$, we get:
+
+\[ \sum_{i=0}^N \pi_i = \pi_0 \sum_{i=0}^N \binom{N}{i}^2 = 1. \]
+
+Using the known identity:
+
+\[ \sum_{k=0}^N \binom{N}{k}^2 = \binom{2N}{N}, \]
+So we have:
+
+\[ \pi_i = \frac{\binom{N}{i}^2}{\binom{2N}{N}} \quad \text{for } i=0,1,\ldots,N. \]
+
+\end{enumerate}
+
+\end{document}
