@@ -1,0 +1,479 @@
+% !TeX TS-program = pdflatex
+
+
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[1][-1]{
+    \ifnum#1>0
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter}}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#12}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2024-12-31}
+\newcommand{\hmwkAuthorName}{Anrui Wang}
+\newcommand{\hmwkAuthorID}{2023533015}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 11:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Dec. 31, 2024, 11:59 UTC+8}
+\title{SI 140A-02  Probability \& Statistics for EECS, Fall 2024 \\
+Homework 12}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+\newpage
+\begin{homeworkProblem}[1]
+Let $\boldsymbol{X}=\left(X_{1}, \ldots, X_{n}\right)$ be a random sample from the distribution $\mathcal{N}\left(\mu, \sigma^{2}\right)$, where both $\mu$ and $\sigma^{2}$ are unknown constants. Suppose the observed data is $\boldsymbol{x}=\left(x_{1}, \ldots, x_{n}\right)$, find both $\hat{\mu}$ (estimate of $\mu$ ) and $\hat{\sigma}^{2}$ (estimate of $\sigma^{2}$ ) through the MLE (Maximum Likelihood Estimation) rule.
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+
+The PDF of the normal distribution is:
+\[
+f(x_i | \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{\left(-\frac{(x_i - \mu)^2}{2\sigma^2}\right)}.
+\]
+For a random sample $\mathbf{X} = (X_1, X_2, \ldots, X_n)$, the joint likelihood is:
+\[
+L(\mu, \sigma^2 | \mathbf{x}) = \prod_{i=1}^n f(x_i | \mu, \sigma^2) = \left(\frac{1}{\sqrt{2\pi\sigma^2}}\right)^n e^{\left(-\frac{1}{2\sigma^2} \sum_{i=1}^n (x_i - \mu)^2\right)}.
+\]
+
+\[
+\ell(\mu, \sigma^2 | \mathbf{x}) = \log L(\mu, \sigma^2 | \mathbf{x}) = -\frac{n}{2} \log(2\pi) - \frac{n}{2} \log(\sigma^2) - \frac{1}{2\sigma^2} \sum_{i=1}^n (x_i - \mu)^2.
+\]
+Differentiate $\ell(\mu, \sigma^2 | \mathbf{x})$ with respect to $\mu$:
+\[
+\frac{\partial \ell}{\partial \mu} = -\frac{1}{\sigma^2} \sum_{i=1}^n (x_i - \mu).
+\]
+Setting $\frac{\partial \ell}{\partial \mu} = 0$, we solve:
+\[
+\sum_{i=1}^n (x_i - \mu) = 0 \implies \mu = \frac{1}{n} \sum_{i=1}^n x_i.
+\]
+Thus, the MLE of $\mu$ is:
+\[
+\boxed{\hat{\mu} = \bar{x} = \frac{1}{n} \sum_{i=1}^n x_i}.
+\]
+
+Substitute $\hat{\mu} = \bar{x}$ into $\ell(\mu, \sigma^2 | \mathbf{x})$. Differentiate $\ell(\mu, \sigma^2 | \mathbf{x})$ with respect to $\sigma^2$:
+\[
+\frac{\partial \ell}{\partial \sigma^2} = -\frac{n}{2\sigma^2} + \frac{1}{2(\sigma^2)^2} \sum_{i=1}^n (x_i - \bar{x})^2.
+\]
+Setting $\frac{\partial \ell}{\partial \sigma^2} = 0$, we solve:
+\[
+-\frac{n}{2\sigma^2} + \frac{1}{2(\sigma^2)^2} \sum_{i=1}^n (x_i - \bar{x})^2 = 0.
+\]
+
+\[
+-n\sigma^2 + \sum_{i=1}^n (x_i - \bar{x})^2 = 0 \implies \sigma^2 = \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2.
+\]
+Thus, the MLE of $\sigma^2$ is:
+
+\[
+\boxed{\hat{\sigma}^2 = \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2}.
+\]
+
+\newpage
+
+
+\begin{homeworkProblem}[2]
+     In humans (and many other organisms), genes come in pairs. Consider a gene of interest, which comes in two types (alleles): type $a$ and type $A$. The genotype of a person for that gene is the types of the two genes in the pair: $A A, A a$, or $a a$ ( $a A$ is equivalent to $A a$ ). According to the Hardy-Weinberg law, for a population in equilibrium the frequencies of $A A, A a, a a$ will be $p^2, 2 p(1-p),(1-p)^2$ respectively, for some $p$ with $0<p<1$. Suppose that the Hardy-Weinberg law holds, and that $n$ people are drawn randomly from the population, independently. Let $X_1, X_2, X_3$ be the number of people in the sample with genotypes $A A, A a, a a$, respectively.
+     \begin{enumerate}[(a)]
+         \item What is the joint PMF of $X_1, X_2, X_3$ ?
+         \item What is the distribution of the number of people in the sample who have an $A$ ?
+         \item What is the distribution of how many of the $2 n$ genes among the people are $A$ 's?
+         \item Now suppose that $p$ is unknown, and must be estimated using the observed data $X_1, X_2, X_3$. The maximum likelihood estimator (MLE) of $p$ is the value of $p$ for which the observed data are as likely as possible. Find the MLE of $p$.
+         \item Now suppose that $p$ is unknown, and that our observations can't distinguish between $A A$ and $A a$. So for each person in the sample, we just know whether or not that person is an $a a$ (in genetics terms, $A A$ and $A a$ have the same phenotype, and we only get to observe the phenotypes, not the genotypes). Find the MLE of $p$.
+     \end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item 
+
+\[P(X_1 = x_1, X_2 = x_2, X_3 = x_3) = \frac{n!}{x_1!x_2!x_3!} p^{2x_1} (2p(1-p))^{x_2} (1-p)^{2x_3}\]
+
+where $x_1 + x_2 + x_3 = n$
+
+\item Let $Y = X_1 + X_2$, representing the total number of individuals with at least one $A$ allele.
+    
+    Since each individual independently has a probability of $p^2 + 2p(1-p) = 2p - p^2$ of having at least one $A$ allele, $Y$ follows a Binomial Distribution.
+    \[q = \Pr(\text{AA or Aa}) = p^2 + 2p(1-p) = 2p - p^2\]
+    PMF of $Y$:
+    \begin{align*}
+        P(Y = y) &= \binom{n}{y} q^y (1 - q)^{n - y} \\
+        &= \binom{n}{y} (2p - p^2)^y (1 - (2p - p^2))^{n - y} \\
+        &= \binom{n}{y} (2p - p^2)^y (1 - 2p + p^2)^{n - y}
+    \end{align*}
+
+    \[Y = X_1 + X_2 \sim \text{Binomial}(n, 2p - p^2)\]
+
+\item Let $Z$ represent the total number of $A$ alleles in the sample.
+    \[Z = 2X_1 + X_2\]
+    $Z$ can take integer values from $0$ to $2n$.
+
+    \begin{itemize}
+        \item Genotype Contribution:
+        \begin{itemize}
+            \item $AA$: $t^2$ with probability $p^2$
+            \item $Aa$: $t$ with probability $2p(1-p)$
+            \item $aa$: $1$ with probability $(1-p)^2$
+        \end{itemize}
+        \item Generating Function for One Individual:
+        \[G(t) = p^2 t^2 + 2p(1-p) t + (1-p)^2\]
+        \item Generating Function for $n$ Individuals:
+        \[G_Z(t) = [p^2 t^2 + 2p(1-p) t + (1-p)^2]^n\]
+        \item Interpretation: The coefficients of $t^z$ in the expansion of $G_Z(t)$ give the probability $P(Z = z)$.
+    \end{itemize}
+
+    The total number of $A$ alleles, $Z$, has a distribution characterized by the generating function:
+    \[G_Z(t) = [p^2 t^2 + 2p(1-p) t + (1-p)^2]^n\]
+
+\item Likelihood Function: From part (a), the joint PMF is:
+    \[L(p | X_1, X_2, X_3) = \frac{n!}{X_1! X_2! X_3!} \cdot p^{2X_1} \cdot (2p(1-p))^{X_2} \cdot (1-p)^{2X_3}\]
+    
+    \[L(p) = \frac{n!}{X_1! X_2! X_3!} \cdot 2^{X_2} p^{2X_1 + X_2} (1-p)^{X_2 + 2X_3}\]
+
+    Log-Likelihood Function: 
+    \[\ell(p) = \log L(p) = \text{const} + (2X_1 + X_2) \log p + (X_2 + 2X_3) \log(1-p)\]
+
+    Differentiate with Respect to $p$:
+    \[\frac{d\ell}{dp} = \frac{2X_1 + X_2}{p} - \frac{X_2 + 2X_3}{1 - p}\]
+
+    Set Derivative to Zero for Maximum:
+    \begin{align*}
+        \frac{2X_1 + X_2}{p} &= \frac{X_2 + 2X_3}{1 - p} \\
+        (2X_1 + X_2)(1 - p) &= p (X_2 + 2X_3) \\
+        2X_1 + X_2 - p(2X_1 + X_2) &= pX_2 + 2pX_3 \\
+        2X_1 + X_2 &= p(2X_1 + X_2 + X_2 + 2X_3) = p(2X_1 + 2X_2 + 2X_3) \\
+        2X_1 + X_2 &= 2p(X_1 + X_2 + X_3) \\
+        p &= \frac{2X_1 + X_2}{2(X_1 + X_2 + X_3)} \\
+        p &= \frac{2X_1 + X_2}{2n}
+    \end{align*}
+
+    MLE:
+    \[\hat{p} = \frac{2X_1 + X_2}{2n}\]
+
+\item Defining the Observed Counts:
+    \begin{itemize}
+        \item $Y = X_1 + X_2$ (Number of non-$aa$ individuals)
+        \item $X_3$ (Number of $aa$ individuals)
+    \end{itemize}
+
+    Likelihood Function: We treat it as a Binomial setting where:
+    \begin{itemize}
+        \item Success: Being $aa$ with probability $(1-p)^2$
+        \item Failure: Being non-$aa$ with probability $1 - (1-p)^2 = 2p - p^2$
+    \end{itemize}
+
+    Given $X_3 = x_3$ and $Y = y$, where $y = n - x_3$, the likelihood depends only on $x_3$.
+    
+    The probability of observing $x_3$ $aa$ individuals is:
+    \[P(X_3 = x_3) = \binom{n}{x_3} (1-p)^{2x_3} (2p - p^2)^{n - x_3}\]
+
+    Log-Likelihood Function:
+    \[\ell(p) = \log \binom{n}{x_3} + 2x_3 \log(1 - p) + (n - x_3) \log(2p - p^2)\]
+
+    Differentiate with Respect to $p$:
+    \[\frac{d\ell}{dp} = \frac{d}{dp} \left[2x_3 \log(1 - p) + (n - x_3) \log(2p - p^2)\right]\]
+    \[\frac{d\ell}{dp} = \frac{-2x_3}{1 - p} + (n - x_3) \cdot \frac{2 - 2p}{2p - p^2}\]
+
+    \[\frac{-2x_3}{1 - p} + \frac{2(n - x_3)(1 - p)}{2p - p^2} = 0\]
+    \[n p^2 - 2n p + (n - x_3) = 0\]
+    \[p = 1 \pm \sqrt{\frac{x_3}{n}}\]
+
+    However, since $0 < p < 1$, we discard the solution $p = 1 + \sqrt{\frac{x_3}{n}}$.
+
+    \[\hat{p} = 1 - \sqrt{\frac{X_3}{n}}\]
+\end{enumerate}
+\newpage
+
+\begin{homeworkProblem}[3]
+Given a Markov chain with state-transition diagram shown as follows:
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/hw12 Markov chain.png}
+\end{figure}
+\begin{enumerate}[(a)]
+    \item Find $P\left(X_3=3 \mid X_2=2\right)$ and $P\left(X_4=1 \mid X_3=2\right)$.
+    \item If $P\left(X_0=2\right)=\frac{2}{5}$, find $P\left(X_0=2, X_1=3, X_2=1\right)$.
+    \item Find $P\left(X_2=1 \mid X_0=2\right), P\left(X_2=2 \mid X_0=2\right)$, and $P\left(X_2=3 \mid X_0=2\right)$.
+    \item Find $E\left(X_2 \mid X_0=2\right)$.
+\end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}
+    \item[(a)] 
+    The transition matrix is
+    \[
+    Q = \begin{bmatrix}
+    \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\
+    \frac{1}{3} & 0 & \frac{2}{3} \\
+    \frac{1}{2} & \frac{1}{2} & 0
+    \end{bmatrix}
+    \]
+
+    From the diagram, we have
+    \begin{align*}
+    P(X_3 = 3|X_2 = 2) &= \frac{2}{3} \\
+    P(X_4 = 1|X_3 = 2) &= \frac{1}{3}
+    \end{align*}
+
+    \item[(b)]
+    \begin{align*}
+    P(X_0 = 2, X_1 = 3, X_2 = 1) &= P(X_1 = 3, X_2 = 1|X_0 = 2)P(X_0 = 2) \\
+    &= P(X_2 = 1|X_1 = 3, X_0 = 2)P(X_1 = 3|X_0 = 2)P(X_0 = 2) \\
+    &= P(X_2 = 1|X_1 = 3)P(X_1 = 3|X_0 = 2)P(X_0 = 2) \\
+    &= \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{2}{5} \\
+    &= \frac{2}{15}
+    \end{align*}
+
+    \item[(c)]
+    \begin{align*}
+    P(X_2 = 1|X_0 = 2) &= \sum_{i=1}^3 P(X_2 = 1|X_1 = i, X_0 = 2)P(X_1 = i|X_0 = 2) \\
+    &= \sum_{i=1}^3 P(X_2 = 1|X_1 = i)P(X_1 = i|X_0 = 2) \\
+    &= \frac{1}{6} + 0 + \frac{2}{6} \\ 
+    &= \frac{1}{2}
+    \end{align*}
+    \begin{align*}
+    P(X_2 = 2|X_0 = 2) &= \sum_{i=1}^3 P(X_2 = 2|X_1 = i, X_0 = 2)P(X_1 = i|X_0 = 2) \\
+    &= \sum_{i=1}^3 P(X_2 = 2|X_1 = i)P(X_1 = i|X_0 = 2) \\
+    &= \frac{1}{12} + 0 + \frac{2}{6} \\ 
+    &= \frac{5}{12}
+    \end{align*}
+    \begin{align*}
+    P(X_2 = 3|X_0 = 2) &= \sum_{i=1}^3 P(X_2 = 3|X_1 = i, X_0 = 2)P(X_1 = i|X_0 = 2) \\
+    &= \sum_{i=1}^3 P(X_2 = 3|X_1 = i)P(X_1 = i|X_0 = 2) \\
+    &= \frac{1}{12} + 0 + 0 \\
+    &= \frac{1}{12}.
+    \end{align*}
+
+    \item[(d)] 
+    \[
+    E[X_2|X_0 = 2] = \sum_{i=1}^3 iP(X_2 = i|X_0 = 2) = \frac{1}{2} + \frac{10}{12} + \frac{3}{12} = \frac{19}{12}.
+    \]
+\end{enumerate}
+\newpage
+
+\begin{homeworkProblem}[4]
+Let the random variable $X \sim \mathcal{N}\left(\mu, \tau^2\right)$. Given $X=x$, random variables $Y_1, Y_2, \ldots, Y_n$ are i.i.d. and have the same conditional distribution, i.e., $Y_i \mid X=x \sim \mathcal{N}\left(x, \sigma^2\right)$. Define the sample mean $\bar{Y}$ as follows:
+
+$$
+\bar{Y}=\frac{Y_1+\cdots+Y_n}{n}
+$$
+\begin{enumerate}
+    \item Find the posterior PDF of $X$ given $\bar{Y}$.
+    \item Find the MAP (Maximum a Posterior Probability) estimates of $X$ given $\bar{Y}$.
+    \item Find the MMSE estimates of $X$ given $\bar{Y}$. (We know that the MMSE of $X$ given $Y$ is given by $g(Y)=E[X \mid Y])$.
+\end{enumerate}
+\end{homeworkProblem}
+
+\vspace{1cm}
+\solution
+\begin{enumerate}[(a)]
+    \item 
+    \begin{align*}
+    p(X|\bar{Y}=y) &= \frac{p(\bar{Y}=y|X) \cdot p(X)}{p(\bar{Y}=y)}
+    \end{align*}    
+
+    Prior Distribution:
+    \begin{align*}
+        p(X = x) &= \frac{1}{\sqrt{2\pi \tau^2}} \exp\left( -\frac{(x - \mu)^2}{2 \tau^2} \right)
+    \end{align*}
+
+    Likelihood Function: Given $X = x$, the sample mean $\bar{Y}$ is:
+    \begin{align*}
+        \bar{Y} | X = x &\sim \mathcal{N}\left(x, \frac{\sigma^2}{n}\right) \\
+        p(\bar{Y} = y | X = x) &= \frac{1}{\sqrt{2\pi \frac{\sigma^2}{n}}} \exp\left( -\frac{(y - x)^2}{2 \frac{\sigma^2}{n}} \right)
+    \end{align*}
+
+    Posterior Distribution: 
+    \begin{align*}
+        p(X = x | \bar{Y} = y) &= \exp\left( -\frac{(y - x)^2}{2 \frac{\sigma^2}{n}} - \frac{(x - \mu)^2}{2 \tau^2} \right)
+    \end{align*}
+
+    \begin{align*}
+        -\frac{(y - x)^2}{2 \frac{\sigma^2}{n}} - \frac{(x - \mu)^2}{2 \tau^2} &= -\frac{1}{2} \left[ \left( \frac{n}{\sigma^2} + \frac{1}{\tau^2} \right) x^2 - \left( \frac{2n y}{\sigma^2} + \frac{2 \mu}{\tau^2} \right) x + \text{const} \right]
+    \end{align*}
+
+    The posterior $X | \bar{Y} = y$ is Gaussian with:
+
+    Mean ($\mu_p$):
+    \[\mu_p = \frac{n \tau^2 y + \sigma^2 \mu}{n \tau^2 + \sigma^2}\]
+
+    Variance ($\sigma_p^2$):
+    \[\sigma_p^2 = \frac{\sigma^2 \tau^2}{n \tau^2 + \sigma^2}\]
+
+    Posterior PDF:
+    \begin{align*}
+        p(X = x | \bar{Y} = y) &= \frac{1}{\sqrt{2\pi \sigma_p^2}} \exp\left( -\frac{(x - \mu_p)^2}{2 \sigma_p^2} \right) \\[10pt]
+        &= \frac{1}{\sqrt{2\pi \frac{\sigma^2 \tau^2}{n \tau^2 + \sigma^2}}} \exp\left( -\frac{\left(x - \frac{n \tau^2 y + \sigma^2 \mu}{n \tau^2 + \sigma^2}\right)^2}{2 \cdot \frac{\sigma^2 \tau^2}{n \tau^2 + \sigma^2}} \right)
+    \end{align*}
+
+\item
+From the above, we can see that the posterior distribution of $X$ given $\bar{Y}$ is a normal distribution with mean $\mu_p$ and variance $\sigma_p^2$.
+$$ X \mid \bar{Y} = y \sim \mathcal{N}\left( \mu_p, \sigma_p^2 \right) $$
+
+where:
+$$ \mu_p = \frac{n \tau^2 y + \sigma^2 \mu}{n \tau^2 + \sigma^2} $$
+
+$$ \sigma_p^2 = \frac{\sigma^2 \tau^2}{n \tau^2 + \sigma^2} $$
+
+So
+$$ \hat{X}_{\text{MAP}} = \mu_p = \frac{n \tau^2 y + \sigma^2 \mu}{n \tau^2 + \sigma^2} $$
+
+\item 
+$$ \hat{X}_{\text{MMSE}} = E[X \mid \bar{Y} = y] = \mu_p = \frac{n \tau^2 y + \sigma^2 \mu}{n \tau^2 + \sigma^2} $$
+\end{enumerate}
+
+\end{document}
+
+%4. Let $\boldsymbol{X}=\left(X_{1}, \ldots, X_{n}\right)$ be a random sample from the distribution $\mathcal{N}\left(\mu, \sigma^{2}\right)$, where both $\mu$ and $\sigma^{2}$ are unknown constants. Suppose the observed data is $\boldsymbol{x}=\left(x_{1}, \ldots, x_{n}\right)$, find both $\hat{\mu}$ (estimate of $\mu$ ) and $\hat{\sigma}^{2}$ (estimate of $\sigma^{2}$ ) through the MLE (Maximum Likelihood Estimation) rule.\\
+5. Given a coin with the probability $p$ of landing heads. $p$ is unknown and we need to estimate its value through data. In our data collection model, we have $n$ independent tosses, result of each toss is either Head or Tail. Let $X$ denote the number of heads in the total $n$ tosses. Now we conduct experiments to collect data and find $X=k$. Then we need to find $\hat{p}$, the estimation of $p$.\\
+(a) Assume $p$ is an unknown constant. Find $\hat{p}$ through the MLE (Maximum Likelihood Estimation) rule.\\
+(b) Assume $p$ is a random variable with a prior distribution $p \sim \operatorname{Beta}(a, b)$, where $a$ and $b$ are known constants. Find $\hat{p}$ through the MAP (Maximum a Posterior Probability) rule.\\
+(c) Assume $p$ is a random variable with a prior distribution $p \sim \operatorname{Beta}(a, b)$, where $a$ and $b$ are known constants. Find $\hat{p}$ through the posterior mean rule.\\
+6. Two chess players, Vishy and Magnus, play a series of games. Given $p$, the game results are i.i.d. with probability $p$ of Vishy winning, and probability $q=1-p$ of Magnus winning (assume that each game ends in a win for one of the two players). But $p$ is unknown, so we will treat it as an r.v. To reflect our uncertainty about $p$, we use the prior $p \sim \operatorname{Beta}(a, b)$, where a and b are known positive integers and $a \geq 2$.\\
+(a) Find the expected number of games needed in order for Vishy to win a game (including the win). Simplify fully; your final answer should not use factorials or $\Gamma$.\\
+(b) Explain in terms of independence vs. conditional independence the direction of the inequality between the answer to (a) and $1+E(G)$ for $G \sim \operatorname{Geom}\left(\frac{a}{a+b}\right)$.\\
+(c) Find the conditional distribution of $p$ given that Vishy wins exactly 7 out of the first 10 games.
