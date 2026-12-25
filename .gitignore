@@ -1,2 +1,24 @@
-
 2024-11-21 10-18-04.mp4
+
+# OS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Do not track PDFs, archives, or model checkpoints
+*.pdf
+*.zip
+*.pth
+*.pt
